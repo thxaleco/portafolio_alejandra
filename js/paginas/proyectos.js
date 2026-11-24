@@ -17,16 +17,23 @@
       cats.map(c => `<button class="filtro" data-f="${c}" type="button" aria-pressed="false">${window.CATEGORIAS[c]}<sup>${PR.filter(p => p.categorias.includes(c)).length}</sup></button>`).join("");
 
     // mesa de trabajo
-    mesa(mesaEl, PR, innerWidth < 600
-      ? [[2, 1], [46, 3], [3, 23], [46, 25], [2, 45], [46, 47], [3, 67], [46, 69]]
-      : [[2, 4], [26, 2], [50, 6], [75, 3], [5, 50], [29, 47], [53, 52], [76, 48]]);
+    // mesa de trabajo: se acomoda sola según el tamaño real de cada imagen
+    const w = innerWidth;
+    mesa(mesaEl, PR, { reserva: 190 });
+    // decoraciones y estrella escondida en la franja libre de abajo (sin tapar la pista)
+    const deco = $$(".mesa__deco", mesaEl), oculta = $(".estrella-oculta", mesaEl), movil = w < 600;
+    const fija = (el, est) => el && Object.assign(el.style, { top: "auto" }, est);
+    fija(deco[0], movil ? { right: "2%", bottom: "84px", width: "96px" } : { right: "3%", bottom: "24px" });
+    fija(deco[1], { left: movil ? "6%" : "34%", bottom: movil ? "100px" : "70px" });
+    fija(deco[2], { left: movil ? "24%" : "48%", bottom: movil ? "108px" : "60px" });
+    fija(oculta, { left: movil ? "44%" : "62%", bottom: movil ? "102px" : "64px" });
 
     // filtros
     filtros.addEventListener("click", e => {
       const b = e.target.closest(".filtro"); if (!b) return;
       $$(".filtro", filtros).forEach(x => { x.classList.toggle("activo", x === b); x.setAttribute("aria-pressed", x === b); });
       const f = b.dataset.f;
-      $$(".tarjeta-proy, .mesa__item").forEach(t => {
+      $$(".fila-proy, .mesa__item").forEach(t => {
         t.classList.toggle("oculto", f !== "todos" && !t.dataset.cats.split(" ").includes(f));
       });
       store.set("ac-filtro", f);
@@ -38,6 +45,7 @@
       vistas.forEach(x => { const on = x.dataset.v === v; x.classList.toggle("activa", on); x.setAttribute("aria-pressed", on); });
       lista.hidden = v !== "lista"; mesaEl.hidden = v !== "mesa";
       store.set("ac-vista", v);
+      if (v === "mesa" && mesaEl.acomodar) mesaEl.acomodar();
       revelar();
     };
     vistas.forEach(b => b.addEventListener("click", () => usar(b.dataset.v)));

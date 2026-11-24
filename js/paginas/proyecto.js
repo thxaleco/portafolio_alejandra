@@ -6,6 +6,34 @@
   "use strict";
   const { $, $$, reduce, I, rot, luz, medio, boceto, partirTitulos, revelar, lupas, toast } = AC;
 
+  /* Bloques de la ficha: solo se muestran los que tienen información en datos.js */
+  function secciones(p) {
+    const { medio, boceto, rot, luz } = AC;
+    const b = [];
+    if (p.concepto) b.push(["Concepto", `<div><h2 class="titulo-anim">${p.concepto.titulo}</h2><p data-anim="subir">${p.concepto.texto}</p>
+              ${p.paleta ? `<div class="paleta-proy" data-anim="subir">${p.paleta.map(c => `<button type="button" style="background:${c};color:${luz(c) ? "#4A2539" : "#F6F4EE"}" data-color="${c}" title="Copiar ${c}">${c}</button>`).join("")}</div>` : ""}
+            </div>`]);
+    if (p.pasos) b.push(["Proceso", `<div><h2 class="titulo-anim">Del primer trazo a la pieza</h2>
+              <div class="proceso-pasos">${p.pasos.map((s, k) => `<div class="paso" data-anim="caer" style="--r:${rot[k]}deg;--d:${k * .1}s"><i>0${k + 1}</i><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+            </div>`]);
+    if (p.antes && p.despues) b.push(["Antes / después", `<div data-anim="subir">
+              <div class="antes-despues">
+                <div class="antes-despues__marco">
+                  ${medio(Object.assign({}, p.despues, { fijo: "16/9", contener: true }), p.color)}
+                  <div class="capa-antes">${boceto(p.antes)}</div>
+                  <span class="rotulo rotulo--a">Antes</span><span class="rotulo rotulo--d">Después</span>
+                  <div class="divisor"></div>
+                  <input type="range" min="0" max="100" value="50" aria-label="Comparar boceto y resultado">
+                </div>
+              </div>
+            </div>`]);
+    if (p.resultado) b.push(["Resultado", `<div><h2 class="titulo-anim">Lo que quedó</h2><p data-anim="subir">${p.resultado}</p></div>`]);
+    return b.map((x, k) => `<section class="bloque">
+            <div class="bloque__num" data-anim="izq">${String(k + 1).padStart(2, "0")}<small>${x[0]}</small></div>
+            ${x[1]}
+          </section>`).join("\n          ");
+  }
+
   AC.paginas["proyecto"] = () => {
     const raiz = $("#ficha");
     const render = () => {
@@ -25,65 +53,36 @@
                 <p class="lead" data-anim="subir" style="--d:.15s;margin-top:20px">${p.resumen}</p>
               </div>
               <div class="col-12 col-lg-5"><dl class="ficha-tecnica" data-anim="subir" style="--d:.25s">
-                <div><dt>Año</dt><dd>${p.anio}</dd></div>
-                <div><dt>Rol</dt><dd>${p.rol}</dd></div>
-                <div><dt>Entregables</dt><dd>${p.entregables}</dd></div>
-                <div><dt>Herramientas</dt><dd>${p.herramientas}</dd></div>
-              </dl></div>
+                ${[["Año", p.anio], ["Rol", p.rol], ["Entregables", p.entregables], ["Herramientas", p.herramientas]].filter(f => f[1]).map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}
+              </dl>
+              ${p.enlace ? `<a class="btn ficha-enlace" href="${p.enlace.url}" target="_blank" rel="noopener" data-anim="subir" style="--d:.3s">${p.enlace.texto} ${I.flecha}</a>` : ""}
+              </div>
             </div>
             <div class="ficha-portada" data-anim="subir" style="--d:.2s">
-              <div class="marco lupa-zona" data-cursor="lupa">
-                ${medio(Object.assign({ ar: "16/8" }, p.portada), p.color)}
-                <div class="capa-boceto">${boceto(p.antes)}</div>
-                <span class="lupa-pista">${I.lupa} Pasa la lupa</span>
+              <div class="marco">
+                ${medio(Object.assign({ ar: "16/8" }, p.cabecera || p.portada, { natural: true }), p.color)}
               </div>
               <img class="estrella" src="assets/estrella-oro.webp" alt="" style="right:-8px;top:-30px" data-girar=".08">
             </div>
           </div>
         </section>
         <div class="contenedor">
-          <section class="bloque">
-            <div class="bloque__num" data-anim="izq">01<small>Concepto</small></div>
-            <div><h2 class="titulo-anim">${p.concepto.titulo}</h2><p data-anim="subir">${p.concepto.texto}</p>
-              <div class="paleta-proy" data-anim="subir">${p.paleta.map(c => `<button type="button" style="background:${c};color:${luz(c) ? "#4A2539" : "#F6F4EE"}" data-color="${c}" title="Copiar ${c}">${c}</button>`).join("")}</div>
-            </div>
-          </section>
-          <section class="bloque">
-            <div class="bloque__num" data-anim="izq">02<small>Proceso</small></div>
-            <div><h2 class="titulo-anim">Del primer trazo a la pieza</h2>
-              <div class="proceso-pasos">${p.pasos.map((s, k) => `<div class="paso" data-anim="caer" style="--r:${rot[k]}deg;--d:${k * .1}s"><i>0${k + 1}</i><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
-            </div>
-          </section>
-          <section class="bloque">
-            <div class="bloque__num" data-anim="izq">03<small>Antes / después</small></div>
-            <div data-anim="subir">
-              <div class="antes-despues">
-                <div class="antes-despues__marco">
-                  ${medio(Object.assign({ ar: "16/9" }, p.despues), p.color)}
-                  <div class="capa-antes">${boceto(p.antes)}</div>
-                  <span class="rotulo rotulo--a">Antes</span><span class="rotulo rotulo--d">Después</span>
-                  <div class="divisor"></div>
-                  <input type="range" min="0" max="100" value="50" aria-label="Comparar boceto y resultado">
-                </div>
-              </div>
-            </div>
-          </section>
-          <section class="bloque">
-            <div class="bloque__num" data-anim="izq">04<small>Resultado</small></div>
-            <div><h2 class="titulo-anim">Lo que quedó</h2><p data-anim="subir">${p.resultado}</p></div>
-          </section>
+          ${secciones(p)}
+          
           <section class="galeria" style="padding-bottom:90px">
             ${p.galeria.map((g, k) => g.tipo === "scroll" && g.src
               ? `<div class="${g.completo ? "completo" : g.ancho ? "ancho" : ""}" data-anim="subir"><figure class="marco galeria-scroll" style="--r:${rot[k] * .5}deg;--alto:${g.alto || "520px"}"><div class="galeria-scroll__ventana" tabindex="0" aria-label="${g.label}: desplázate para verla completa"><img src="${g.src}" alt="${g.label}" loading="lazy"></div><figcaption>${g.label} · desliza para recorrerla ↓</figcaption></figure></div>`
+              : g.tipo === "youtube"
+              ? `<div class="completo" data-anim="subir"><figure class="marco video-yt">${AC.youtube(g)}<figcaption>${g.label}${g.url ? ` · <a class="enlace" href="${g.url}" target="_blank" rel="noopener">Ver completo en YouTube ↗</a>` : ""}</figcaption></figure></div>`
               : g.tipo === "telefono"
               ? `<div data-anim="caer" style="--r:${rot[k]}deg"><div class="telefono" style="--r:${rot[k] * 1.5}deg">${medio(Object.assign({ video: true }, g), p.color)}</div></div>`
-              : `<div class="${g.completo ? "completo" : g.ancho ? "ancho" : ""}" data-anim="subir" style="--d:${(k % 3) * .1}s"><div class="marco" style="--r:${rot[k] * .5}deg">${medio(Object.assign({ video: g.tipo === "video" }, g), p.color)}</div></div>`).join("")}
+              : `<div class="${g.completo ? "completo" : g.ancho ? "ancho" : ""}" data-anim="subir" style="--d:${(k % 3) * .1}s"><div class="marco" style="--r:${rot[k] * .5}deg">${medio(Object.assign({ video: g.tipo === "video", natural: true }, g), p.color)}</div></div>`).join("")}
           </section>
         </div>
         <a class="siguiente" href="proyecto.html#${sig.slug}" data-cursor="ver" data-cursor-txt="Siguiente">
           <small>Siguiente proyecto</small>
           <h2>${sig.titulo}</h2>
-          <div class="vista-previa">${medio(Object.assign({ ar: "4/5" }, sig.portada), sig.color)}</div>
+          <div class="vista-previa">${medio(Object.assign({ ar: "4/5" }, sig.portada, { natural: true }), sig.color)}</div>
         </a>`;
 
       // antes/después
