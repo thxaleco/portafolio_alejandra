@@ -388,11 +388,9 @@
 .postal__pie small { flex: 1 1 100%; overflow-wrap: break-word; word-break: normal; }
 .postal__copiar { margin-right: auto; }
 @media (max-width: 600px) {
-  #mesa { height: 1720px; }
   #mesa .mesa__item { width: 158px; }
 }
 @media (max-width: 600px) {
-  #mesa .mesa__deco[src*="flor"] { width: 110px !important; }
 }
 
 /* ---------- Barra de clasificación de Proyectos (contenedor redondeado) ---------- */
@@ -418,7 +416,7 @@
 .puntos-bottom { position: relative; z-index: 2; }
 .puntos-bottom::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -24px; height: 24px; pointer-events: none;
-  background: radial-gradient(circle, var(--ciruela) 2.2px, transparent 2.7px) 0 0 / 10px 8px;
+  background: radial-gradient(circle, var(--puntos, var(--ciruela)) 2.2px, transparent 2.7px) 0 0 / 10px 8px;
 }
 .mesa.mesa--inicio { height: 470px; }
 @media (max-width: 600px) { .mesa.mesa--inicio { height: 780px; } }
@@ -430,3 +428,81 @@
           mask: url("../assets/estrella-mora.webp") center / contain no-repeat;
 }
 .habilidades-ciruela .hab-lista li .medidor i.on { background: var(--mora); }
+
+/* ---------- Páginas legales: política de datos y términos ---------- */
+.legal { max-width: 760px; }
+.legal h2 { font-size: var(--fs-h3); margin: var(--esp-7) 0 var(--esp-3); }
+.legal p, .legal li { font-size: var(--fs-cuerpo); line-height: var(--lh-texto); }
+.legal ul { padding-left: 1.2em; margin: 0 0 1em; display: grid; gap: var(--esp-2); }
+.legal li::marker { color: var(--mora); }
+.legal a:not(.enlace) { color: var(--ciruela); text-underline-offset: 3px; }
+.legal__vigencia { font-size: var(--fs-etiqueta) !important; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase; font-weight: 700; color: var(--salvia-700); }
+.legal__otra { margin-top: var(--esp-8); padding-top: var(--esp-5); border-top: 1px solid rgba(104, 54, 81, .2); }
+
+/* ---------- Escala de texto unificada (mismos tamaños en todas las páginas) ---------- */
+/* Párrafos de apertura: todos al tamaño de "lead" */
+.sobre-hero p:not(.cliente) { font-size: var(--fs-lead); }
+/* Textos cortos dentro de tarjetas (carpetas, pasos, postales, pasos de ALMA): tamaño pequeño del sistema */
+.carpeta p, .paso3 p, .postal p, .camino-alma__pasos li { font-size: var(--fs-pequeno); }
+/* Los dos caminos de Contacto con el mismo tamaño de título */
+.camino-directo__titulo, .camino-alma h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+@media (max-width: 600px) { .camino-directo__titulo, .camino-alma h2 { font-size: 1.9rem; } }
+
+/* ---------- Sobre mí: la foto y el texto nunca se tocan ---------- */
+.sobre-hero .row { --bs-gutter-x: clamp(48px, 7vw, 110px); }
+@media (min-width: 992px) { .sobre-foto { max-width: 400px; } }
+@media (max-width: 991.98px) {
+  .sobre-foto { max-width: 340px; margin-bottom: 56px; }
+  .sobre-foto .flor { width: 120px !important; left: -34px !important; bottom: -36px !important; }
+}
+@media (max-width: 600px) { .sobre-foto { max-width: 280px; margin-bottom: 48px; } }
+
+/* ---------- Proyectos: imágenes sin recorte ---------- */
+.ficha-portada .marco { width: fit-content; max-width: 100%; margin-inline: auto; }
+.ficha-portada .ph--natural img { width: auto; max-width: 100%; max-height: 78vh; margin: 0 auto; }
+.lista-proy { align-items: start; }
+.siguiente .vista-previa .ph--natural img { max-height: 320px; object-fit: contain; }
+/* Video de YouTube: miniatura con botón de play; el reproductor se carga al tocar */
+.video-yt { margin: 0; }
+.video-yt figcaption { font-family: var(--f-titulo); font-style: italic; color: var(--ciruela); text-align: center; padding: var(--esp-3) 0 0; }
+.yt { position: relative; aspect-ratio: 16/9; background: var(--pino); overflow: hidden; }
+.yt iframe, .yt__play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt__play { padding: 0; background: none; cursor: pointer; }
+.yt__play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease), filter .4s; }
+.yt__play:hover img { transform: scale(1.03); filter: brightness(.85); }
+.yt__icono { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--ciruela) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23EDEAE0'/%3E%3C/svg%3E") center/34px no-repeat; box-shadow: var(--sombra-alta); transition: transform .4s var(--rebote); }
+.yt__play:hover .yt__icono { transform: translate(-50%, -50%) scale(1.1); }
+.yt__play:focus-visible { outline: 2px dashed var(--estado-foco); outline-offset: 4px; }
+.antes-despues .ph:has(img[style*="contain"]) { background: var(--crema-claro); }
+.galeria { align-items: start; }
+
+/* Los filtros siempre quedan por encima de las fotos (las fotos viven en su propia capa) */
+.mesa { isolation: isolate; }
+.barra-proy { z-index: 60; }
+.mesa__item { cursor: pointer; }
+
+
+/* ---------- Vista lista: filas con el estilo de la ficha de proyecto ---------- */
+.lista-filas { padding-top: var(--esp-6); border-bottom: 1px solid rgba(104, 54, 81, .15); }
+.fila-proy {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, .9fr) 44px; align-items: center; gap: var(--esp-5);
+  padding: var(--esp-5) var(--esp-3); border-top: 1px solid rgba(104, 54, 81, .15);
+  text-decoration: none; color: inherit; transition: background .4s var(--ease), padding .4s var(--ease);
+}
+.fila-proy.oculto { display: none; }
+.fila-proy__num { font-family: var(--f-titulo); font-size: 3.2rem; line-height: .9; color: var(--mora); }
+.fila-proy__titulo { font-size: clamp(1.7rem, 3vw, 2.6rem); margin: 0; color: var(--ciruela); transition: transform .5s var(--ease); }
+.fila-proy__servicios { font-size: var(--fs-etiqueta); letter-spacing: var(--tracking-etiqueta); text-transform: uppercase; font-weight: 700; color: var(--salvia-700); line-height: 1.8; }
+.fila-proy__ir { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--ciruela); color: var(--ciruela); display: grid; place-items: center; transition: background .3s, color .3s, transform .4s var(--rebote); }
+.fila-proy__ir svg { width: 16px; }
+.fila-proy:hover, .fila-proy:focus-visible { background: rgba(174, 127, 151, .12); }
+.fila-proy:hover .fila-proy__titulo { transform: translateX(10px); }
+.fila-proy:hover .fila-proy__ir { background: var(--ciruela); color: var(--crema); transform: rotate(45deg); }
+.fila-proy:focus-visible { outline: 2px dashed var(--estado-foco); outline-offset: 2px; }
+@media (max-width: 767.98px) {
+  .fila-proy { grid-template-columns: 56px minmax(0, 1fr) 36px; grid-template-areas: "num titulo ir" "num servicios ir"; gap: 4px var(--esp-3); padding: var(--esp-4) var(--esp-2); }
+  .fila-proy__num { grid-area: num; font-size: 2.2rem; align-self: start; }
+  .fila-proy__titulo { grid-area: titulo; font-size: 1.6rem; }
+  .fila-proy__servicios { grid-area: servicios; }
+  .fila-proy__ir { grid-area: ir; width: 36px; height: 36px; }
+}

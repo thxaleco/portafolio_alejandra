@@ -17,7 +17,7 @@ Inicio (index.html)
 ├── Sobre mí (sobre-mi.html)
 └── Contacto (contacto.html) ──→ ALMA (app de brief, enlace externo)
 
-Páginas de soporte: 404.html · design-system.html (guía del sistema, enlazada en el footer)
+Páginas de soporte: 404.html · design-system.html (guía del sistema) · politica-de-datos.html · terminos.html (las tres enlazadas en el footer)
 ```
 
 ```mermaid

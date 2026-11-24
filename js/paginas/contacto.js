@@ -20,6 +20,13 @@
       if (!map) return;
       // sin dato real: no mostramos el canal
       const postal = el.closest(".postal");
+      // Behance sin enlace todavía: la postal se queda, con aviso
+      if (k === "behance" && !C.behance) {
+        el.href = "#";
+        el.addEventListener("click", e => { e.preventDefault(); toast("Muy pronto encontrarás aquí mi perfil de Behance."); });
+        const s = postal && $(".postal__pie small", postal); if (s) s.textContent = "Muy pronto";
+        return;
+      }
       if (!C[k]) { if (postal) postal.remove(); return; }
       el.href = map[0];
       const sm = postal && $(".postal__pie small", postal);

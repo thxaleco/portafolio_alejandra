@@ -10,7 +10,7 @@
   function alma() {
     $$("[data-alma]").forEach(a => {
       if (C.alma) { a.href = C.alma; a.target = "_blank"; a.rel = "noopener"; }
-      else a.addEventListener("click", e => { e.preventDefault(); toast("Aquí irá el enlace a ALMA, mi app de brief."); });
+      else a.addEventListener("click", e => { e.preventDefault(); toast("Muy pronto podrás descargar ALMA, mi app de brief."); });
     });
   }
   Object.assign(AC, { alma });

@@ -101,3 +101,7 @@
 }
 /* activo (filtro o vista seleccionada) */
 .filtro[aria-pressed="true"], .filtro.activo { background: var(--estado-activo); color: var(--crema-claro); border-color: var(--estado-activo); }
+
+/* Imagen con su proporción real (sin recortes) */
+.ph.ph--natural { aspect-ratio: auto !important; display: block; background: transparent; }
+.ph.ph--natural img { position: static; display: block; width: 100%; height: auto; object-fit: contain; }

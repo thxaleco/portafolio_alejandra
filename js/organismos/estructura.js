@@ -43,15 +43,15 @@
     footer.innerHTML = `
       <div class="contenedor">
         <div class="row gy-5 footer__grid">
-          <div class="col-12 col-lg-6">
+          <div class="col-12 col-lg-4">
             <p class="footer__grande">¿Empezamos?<br><em>Démosle forma.</em></p>
             <a class="btn btn--crema" href="contacto.html" style="margin-top:26px">Escríbeme ${I.flecha}</a>
           </div>
-          <div class="col-6 col-lg-3">
+          <div class="col-6 col-lg-2">
             <h4>Navegar</h4>
             <ul>${paginas.map(p => `<li><a href="${p[0]}">${p[1]}</a></li>`).join("")}</ul>
           </div>
-          <div class="col-6 col-lg-3">
+          <div class="col-6 col-lg-2">
             <h4>Conectemos</h4>
             <ul>
               <li><a href="https://instagram.com/${C.instagram}" target="_blank" rel="noopener">Instagram</a></li>
@@ -61,9 +61,16 @@
               <li><a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>
             </ul>
           </div>
+          <div class="col-12 col-lg-4">
+            <div class="footer__app">
+              <h4>ALMA · mi app de brief</h4>
+              <p>Cuéntame tu proyecto a tu ritmo: ALMA te guía con las preguntas necesarias.</p>
+              <a class="btn btn--crema" href="#" data-alma>Descargar app ${I.flecha}</a>
+            </div>
+          </div>
         </div>
         <div class="footer__firma" aria-hidden="true">Alejandra Correa</div>
-        <div class="footer__base"><span>© ${new Date().getFullYear()} Alejandra Correa · Pereira, Colombia</span><span><a href="design-system.html">Design System</a> · Busco estrellas en lo cotidiano ✦</span></div>
+        <div class="footer__base"><span>© ${new Date().getFullYear()} Alejandra Correa · Pereira, Colombia</span><span class="footer__legal"><a href="politica-de-datos.html">Política de tratamiento de datos</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="design-system.html">Design System</a></span></div>
       </div>`;
     document.body.append(footer);
 
@@ -78,8 +85,15 @@
           <div class="estrellas-fila">${'<img src="assets/estrella-oro.webp" alt="">'.repeat(5)}</div>
           <h2 id="modal-titulo">¡Encontraste <em>las cinco!</em></h2>
           <p>Yo también busco estrellas en lo cotidiano: en preguntas, objetos, lugares y personas. Si llegaste hasta aquí, eres de quienes miran de cerca.</p>
-          ${boceto({ label: "Boceto inédito (sorpresa)" })}
-          <a class="btn" href="contacto.html">Hablemos ${I.flecha}</a>
+          <div class="modal__acciones">
+            <a class="btn" href="contacto.html">Hablemos ${I.flecha}</a>
+            <a class="btn btn--linea" href="#" data-alma>Descargar ALMA</a>
+          </div>
+          <div class="modal__secundarias">
+            <button type="button" class="enlace" data-modal-cerrar>Seguir explorando</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="enlace" data-modal-reiniciar>Volver a jugar</button>
+          </div>
         </div>
       </div>
       <div class="transicion" aria-hidden="true"><div class="transicion__hoja"><img src="assets/estrella-mora.webp" alt=""></div></div>`;

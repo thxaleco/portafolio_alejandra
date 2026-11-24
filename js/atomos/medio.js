@@ -18,22 +18,39 @@
 
   /* ---------------- Placeholder / medio ---------------- */
   function medio(item = {}, extra = "") {
-    const ar = item.ar ? ` style="--ar:${item.ar}"` : "";
-    const cls = extra || item.color || "ph--mora";
+    const natural = item.natural && item.src && !item.fijo;
+    const arv = item.fijo || item.ar;
+    const ar = !natural && arv ? ` style="--ar:${arv}"` : "";
+    const cls = (extra || item.color || "ph--mora") + (natural ? " ph--natural" : "");
     if (item.src) {
       const esVideo = /\.(mp4|webm|mov)$/i.test(item.src);
       const tag = esVideo
         ? `<video src="${item.src}" muted loop playsinline autoplay></video>`
-        : `<img src="${item.src}" alt="${item.label || ""}" loading="lazy">`;
+        : `<img src="${item.src}" alt="${item.label || ""}" loading="lazy"${item.pos || item.contener ? ` style="${item.pos ? `object-position:${item.pos};` : ""}${item.contener ? "object-fit:contain;" : ""}"` : ""}${/maxresdefault/.test(item.src) ? ` onerror="if(this.dataset.f){this.onerror=null;this.style.visibility='hidden'}else{this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}"` : ""}>`;
       return `<div class="ph ${cls}"${ar}>${tag}</div>`;
     }
     return `<div class="ph ${cls}${item.video ? " ph--video" : ""}"${ar} data-label="${item.label || "Imagen"}" role="img" aria-label="Espacio para: ${item.label || "imagen"}"></div>`;
   }
+  /* Video de YouTube: miniatura con botón; el reproductor se carga solo al tocar play */
+  function youtube(item = {}) {
+    const id = item.id;
+    return `<div class="yt" data-yt="${id}" data-inicio="${item.inicio || 0}">
+      <button class="yt__play" type="button" aria-label="Reproducir: ${item.label || "video"}">
+        <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="${item.label || ""}" loading="lazy" onerror="if(this.dataset.f){this.onerror=null;this.style.visibility='hidden'}else{this.dataset.f=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}">
+        <span class="yt__icono" aria-hidden="true"></span>
+      </button>
+    </div>`;
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".yt__play"); if (!b) return;
+    const caja = b.closest(".yt"), id = caja.dataset.yt;
+    caja.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${caja.dataset.inicio || 0}" title="${b.getAttribute("aria-label").replace("Reproducir: ", "")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+  });
   function boceto(item = {}) {
     if (item.src) return medio(item);
     return `<div class="ph ph--boceto" data-label="${item.label || "Boceto"}">${TRAZOS}</div>`;
   }
   window.MEDIO = medio;
   window.BOCETO = boceto;
-  Object.assign(AC, { medio, boceto });
+  Object.assign(AC, { medio, boceto, youtube });
 })(window.AC);

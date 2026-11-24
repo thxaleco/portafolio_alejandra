@@ -58,7 +58,7 @@
 
 /* ---------- Cursor Personalizado ---------- */
 .cursor,
-.cursor-punto { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9995; display: none; }
+.cursor-punto { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 10001; display: none; }
 .hay-cursor .cursor-punto { display: block; }
 .hay-cursor .cursor { display: grid; }
 .hay-cursor,
@@ -153,11 +153,16 @@
 
 /* ---------- Estrellas Escondidas ---------- */
 .estrella-oculta {
-  position: absolute; width: 30px; height: 30px; padding: 0; border: 0; background: transparent; z-index: 30;
-  opacity: .55; transition: opacity .3s, transform .5s var(--rebote);
+  position: absolute; width: 38px; height: 38px; padding: 0; border: 0; background: transparent; z-index: 30;
+  opacity: 1; cursor: pointer; transition: opacity .3s, transform .5s var(--rebote);
+  animation: titilar 2.8s ease-in-out infinite;
 }
+/* brillo suave para que se distingan de las estrellas decorativas */
+.estrella-oculta::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 253, 248, .75), transparent 70%); z-index: -1; }
+@keyframes titilar { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) { .estrella-oculta { animation: none; } }
 .estrella-oculta img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, .2)); }
-.estrella-oculta:hover { opacity: 1; transform: scale(1.3) rotate(30deg); }
+.estrella-oculta:hover { opacity: 1; animation: none; transform: scale(1.3) rotate(30deg); }
 .estrella-oculta.encontrada { animation: atrapada .9s var(--ease) forwards; pointer-events: none; }
 @keyframes atrapada { 40% { transform: scale(1.8) rotate(180deg); opacity: 1; } to { transform: scale(0) rotate(360deg) translateY(-60px); opacity: 0; } }
 .chispa { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 9996; }
@@ -244,3 +249,16 @@
 .notas-banda .notas { display: flex; width: max-content; max-width: none; gap: 30px; padding: 20px 0; margin: 0; animation: desliza 55s linear infinite; }
 .notas-banda:hover .notas { animation-play-state: paused; }
 .notas-banda .nota { flex: none; width: 250px; }
+
+/* ---------- Footer · ALMA y enlaces legales ---------- */
+.footer__app { background: rgba(237, 234, 224, .06); border: 1px solid rgba(201, 207, 191, .2); border-radius: var(--radio-xl); padding: var(--esp-5); }
+.footer__app p { font-size: var(--fs-pequeno); color: var(--crema); opacity: .85; margin-bottom: var(--esp-4); }
+.footer__legal a { color: var(--salvia-claro); }
+.footer__legal a:hover { color: var(--mora-claro); }
+
+/* ---------- Premio de las estrellas: acciones y caja que nunca se sale de la pantalla ---------- */
+.modal__caja { max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; }
+.modal__cerrar { z-index: 2; cursor: pointer; }
+.modal__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-3); margin-top: var(--esp-5); }
+.modal__secundarias { display: flex; justify-content: center; align-items: center; gap: var(--esp-2); margin-top: var(--esp-5); font-size: var(--fs-pequeno); color: var(--salvia-700); }
+.modal__secundarias button { background: none; border: 0; padding: 4px; font: inherit; color: var(--ciruela); cursor: pointer; }

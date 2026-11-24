@@ -14,10 +14,19 @@
     clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("visible"), 3200);
   }
   window.TOAST = toast;
+  /* Mientras el premio está abierto se usa el cursor normal del sistema,
+     para que siempre se vea dónde se toca y se pueda salir. */
+  const html = document.documentElement;
   function abrirModal() {
     const m = $(".modal");
     m.classList.add("abierto");
+    html.dataset.cursorPrevio = html.classList.contains("hay-cursor") ? "1" : "";
+    html.classList.remove("hay-cursor");
     $(".modal__cerrar", m).focus();
+  }
+  function cerrarModal() {
+    $(".modal").classList.remove("abierto");
+    if (html.dataset.cursorPrevio) html.classList.add("hay-cursor");
   }
   function estrellas() {
     let encontradas = store.get("ac-estrellas", []);
@@ -31,9 +40,13 @@
       else toast(encontradas.length ? `Llevas ${encontradas.length} de ${TOTAL}. Sigue mirando de cerca…` : `Hay ${TOTAL} estrellas escondidas en esta web. ¿Las encuentras?`);
     });
     const m = $(".modal");
-    $(".modal__cerrar", m).addEventListener("click", () => m.classList.remove("abierto"));
-    m.addEventListener("click", e => { if (e.target === m) m.classList.remove("abierto"); });
-    addEventListener("keydown", e => { if (e.key === "Escape") m.classList.remove("abierto"); });
+    const cerrar = cerrarModal;
+    $(".modal__cerrar", m).addEventListener("click", cerrar);
+    $("[data-modal-cerrar]", m).addEventListener("click", cerrar);
+    // volver a jugar: se borran las estrellas encontradas y se recarga la página
+    $("[data-modal-reiniciar]", m).addEventListener("click", () => { store.set("ac-estrellas", []); location.reload(); });
+    m.addEventListener("click", e => { if (e.target === m) cerrar(); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && m.classList.contains("abierto")) cerrar(); });
 
     $$(".estrella-oculta").forEach(b => {
       const id = b.dataset.id;
