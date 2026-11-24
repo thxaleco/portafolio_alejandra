@@ -35,6 +35,8 @@ Proyecto del Momento Evaluativo 2 de *Aplicaciones móviles y web* (Diseño Cros
 ├── contacto.html           Contacto (ALMA + canales directos)
 ├── design-system.html      Guía viva del Design System
 ├── 404.html                Página no encontrada
+├── politica-de-datos.html  Política de tratamiento de datos (Ley 1581 de 2012)
+├── terminos.html           Términos y condiciones
 ├── css/
 │   ├── 01-tokens.css       Design tokens: color, tipografía, espaciado, forma, movimiento, capas
 │   ├── 02-base.css         Reset, cuerpo, tipografía global, animaciones de entrada, accesibilidad
@@ -49,7 +51,7 @@ Proyecto del Momento Evaluativo 2 de *Aplicaciones móviles y web* (Diseño Cros
 │   ├── base/               animaciones.js (entradas, parallax, bandas)
 │   ├── moleculas/          lupa.js, arrastrable.js, tarjeta-proyecto.js
 │   ├── organismos/         estructura.js, navegacion.js, transiciones.js, cursor.js, estrellas.js, alma.js
-│   ├── paginas/            un script por página
+│   ├── paginas/            un script por página (legal.js sirve a política y términos)
 │   └── app.js              Arranque
 ├── assets/                 Recursos de marca, fuentes (DM Serif Display, Montserrat) y Bootstrap
 ├── docs/

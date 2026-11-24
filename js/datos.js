@@ -18,7 +18,8 @@ window.PROYECTOS = [
     herramientas: "Illustrator, InDesign, Lightroom, CapCut",
     categorias: ["identidad", "editorial", "redes", "audiovisual"],
     color: "ph--mora",
-    portada: { src: "", label: "Portada · Bloom Store" },
+    portada: { src: "assets/proyectos/bloom-store/post-3.webp", label: "Bloom Store · post de producto" },
+    cabecera: { src: "assets/proyectos/bloom-store/catalogo-4.webp", label: "Bloom Store · catálogo de aretes", pos: "50% 60%" },
     resumen: "Una marca que se queda: acompaño a Bloom Store desde 2023, con un logo que no ha cambiado y una identidad que evoluciona sin perder su esencia.",
     concepto: {
       titulo: "Florecer en los detalles",
@@ -31,16 +32,17 @@ window.PROYECTOS = [
       ["Materializar", "Fotos de producto, piezas y edición de reel."]
     ],
     antes: { src: "", label: "Boceto / moodboard" },
-    despues: { src: "", label: "Pieza final" },
+    despues: { src: "assets/proyectos/bloom-store/catalogo-4.webp", label: "Pieza final", ar: "16/9" },
     resultado: "Un ecosistema visual que crece con la marca: piezas para redes con identidad propia, un catálogo que funciona en PDF y en web, y un reel tipo vlog que muestra la marca desde adentro.",
     paleta: ["#B9A6E0", "#E9E3F7", "#6B5A9E", "#F6F2FB"],
     galeria: [
-      { tipo: "img", label: "Evolución 2023 → hoy", ancho: true, ar: "16/10" },
-      { tipo: "telefono", label: "Reel · vlog" },
-      { tipo: "img", label: "Catálogo · portada", ar: "3/4" },
-      { tipo: "img", label: "Catálogo · interior", ar: "3/4" },
-      { tipo: "img", label: "Catálogo web", ar: "3/4" },
-      { tipo: "img", label: "Detalle de producto", completo: true, ar: "21/9" }
+      { tipo: "img", src: "assets/proyectos/bloom-store/post-1.webp", label: "Post · ¡Nueva colección!", ar: "4/5" },
+      { tipo: "img", src: "assets/proyectos/bloom-store/post-2.webp", label: "Post · Save the date", ar: "4/5" },
+      { tipo: "img", src: "assets/proyectos/bloom-store/post-3.webp", label: "Post · Mis favoritos", ar: "4/5" },
+      { tipo: "img", src: "assets/proyectos/bloom-store/catalogo-2.webp", label: "Catálogo · portada", ar: "1042/1800" },
+      { tipo: "img", src: "assets/proyectos/bloom-store/catalogo-1.webp", label: "Catálogo · información", ar: "1042/1800" },
+      { tipo: "img", src: "assets/proyectos/bloom-store/catalogo-3.webp", label: "Catálogo · earcuff", ar: "1170/1800" },
+      { tipo: "img", src: "assets/proyectos/bloom-store/catalogo-4.webp", label: "Catálogo · aretes", completo: true, ar: "1366/1595" }
     ]
   },
   {
@@ -52,8 +54,9 @@ window.PROYECTOS = [
     entregables: "Propuesta de arte, vestuario, ambientación del set",
     herramientas: "Moodboards, Illustrator, Lightroom",
     categorias: ["direccion", "audiovisual"],
+    enlace: { url: "https://youtu.be/2KBNRGW3v3w", texto: "Ver el videoclip en YouTube" },
     color: "ph--ciruela",
-    portada: { src: "", label: "Portada · Danny Road" },
+    portada: { src: "assets/proyectos/danny-road/frame-1.webp", label: "Danny Road · fotograma del videoclip" },
     resumen: "Cómo se arma el concepto de un videoclip: referentes de casino y rock convertidos en vestuario, ambientación y una atmósfera que acompaña la canción.",
     concepto: {
       titulo: "Casino, rock y una atmósfera propia",
@@ -65,30 +68,35 @@ window.PROYECTOS = [
       ["Vestuario", "Siluetas, color y accesorios por personaje."],
       ["Set", "Ambientación y objetos en cuadro."]
     ],
-    antes: { src: "", label: "Moodboard de arte" },
-    despues: { src: "", label: "Fotograma final" },
+    antes: { src: "assets/proyectos/danny-road/moodboard.webp", label: "Moodboard" },
+    despues: { src: "assets/proyectos/danny-road/frame-3.webp", label: "Escena final" },
     resultado: "Un videoclip con una identidad visual coherente de principio a fin, en el que el arte cuenta tanto como la música.",
     paleta: ["#1E1A1C", "#B0263A", "#D4A64A", "#EFE6D6"],
     galeria: [
-      { tipo: "img", label: "Moodboard · referentes", ancho: true, ar: "16/10" },
-      { tipo: "telefono", label: "Fragmento del videoclip" },
-      { tipo: "img", label: "Vestuario", ar: "3/4" },
-      { tipo: "img", label: "Ambientación del set", ar: "3/4" },
-      { tipo: "img", label: "Detrás de cámaras", ar: "3/4" },
-      { tipo: "img", label: "Fotogramas", completo: true, ar: "21/9" }
+      { tipo: "youtube", id: "2KBNRGW3v3w", label: "Noche de sábado · videoclip", url: "https://youtu.be/2KBNRGW3v3w" },
+      { tipo: "img", src: "assets/proyectos/danny-road/moodboard.webp", label: "Moodboard · elementos visuales", completo: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/danny-road/paleta.webp", label: "Paleta · juego de póker", ancho: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/danny-road/vestuario-1.webp", label: "Propuesta de vestuario · 1", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/danny-road/vestuario-2.webp", label: "Propuesta de vestuario · 2", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/danny-road/frame-2.webp", label: "Fotograma", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/danny-road/frame-3.webp", label: "Fotograma · la mesa", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/danny-road/frame-4.webp", label: "Fotograma · detalle", completo: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/danny-road/detras-de-camaras.webp", label: "Detrás de cámaras · el set" }
     ]
   },
   {
     slug: "tradicion-en-canasta",
     titulo: "Tradición en Canasta",
     cliente: "Tiendas de barrio · cultura",
-    anio: "2025",
-    rol: "Investigación, dirección de arte, fotografía",
-    entregables: "Registro fotográfico y piezas gráficas",
+    anio: "2026",
+    rol: "Dirección de arte, identidad visual, diseño web, fotografía y edición (con Sofía Moncada)",
+    entregables: "Registro fotográfico, postales, sellos y sitio web",
     herramientas: "Cámara, Lightroom, Illustrator",
-    categorias: ["direccion", "fotografia", "identidad"],
+    categorias: ["direccion", "fotografia", "identidad", "web"],
+    enlace: { url: "https://tradicionencanasta.netlify.app", texto: "Visitar el sitio web" },
     color: "ph--salvia",
-    portada: { src: "", label: "Portada · Tradición en Canasta" },
+    portada: { src: "assets/proyectos/tradicion-en-canasta/foto-platanos.webp", label: "Tradición en Canasta · tienda de barrio" },
+    cabecera: { src: "assets/proyectos/tradicion-en-canasta/postal-horizontal-frente.webp", label: "Tradición en Canasta · postal" },
     resumen: "Lo que me enseñaron las tiendas de barrio: al habitar esos espacios descubrí que los detalles comunican más de lo que parece.",
     concepto: {
       titulo: "Los detalles comunican",
@@ -100,17 +108,23 @@ window.PROYECTOS = [
       ["Conceptualizar", "Lo cotidiano como identidad."],
       ["Materializar", "Piezas que devuelven la mirada al barrio."]
     ],
-    antes: { src: "", label: "Registro de campo" },
-    despues: { src: "", label: "Pieza final" },
+    antes: { src: "assets/proyectos/tradicion-en-canasta/foto-frutas.webp", label: "Registro de campo" },
+    despues: { src: "assets/proyectos/tradicion-en-canasta/postal-horizontal-frente.webp", label: "Postal" },
     resultado: "Un proyecto que hace visibles prácticas que suelen pasar desapercibidas y las presenta con el detalle que merecen.",
     paleta: ["#C8553D", "#F2D0A4", "#588157", "#F7EFE2"],
     galeria: [
-      { tipo: "img", label: "Tienda de barrio", ancho: true, ar: "16/10" },
-      { tipo: "img", label: "Letreros a mano", ar: "4/5" },
-      { tipo: "img", label: "Objetos", ar: "4/5" },
-      { tipo: "img", label: "Retrato", ar: "4/5" },
-      { tipo: "img", label: "Piezas gráficas", ar: "4/5" },
-      { tipo: "img", label: "Registro completo", completo: true, ar: "21/9" }
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/foto-platanos.webp", label: "Fotografía · tienda de barrio" },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/foto-nevera.webp", label: "Fotografía · la nevera" },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/foto-frutas.webp", label: "Fotografía · frutas y hierbas" },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/postal-horizontal-frente.webp", label: "Postal horizontal · frente", ancho: true },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/postal-vertical-frente.webp", label: "Postal vertical · frente" },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/postal-vertical-reverso.webp", label: "Postal vertical · reverso" },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/postal-horizontal-reverso.webp", label: "Postal horizontal · reverso", ancho: true },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/sello-cosecha.webp", label: "Sello · Cosecha" },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/web-inicio.webp", label: "Sitio web · inicio", ancho: true },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/web-tiendas.webp", label: "Sitio web · tiendas" },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/web-galeria.webp", label: "Sitio web · galería" },
+      { tipo: "img", src: "assets/proyectos/tradicion-en-canasta/web-relato.webp", label: "Sitio web · relato" }
     ]
   },
   {
@@ -123,7 +137,8 @@ window.PROYECTOS = [
     herramientas: "Illustrator, Lightroom, Canva, CapCut",
     categorias: ["direccion", "identidad", "fotografia", "redes", "audiovisual"],
     color: "ph--ciruela",
-    portada: { src: "", label: "Portada · Velvet Club" },
+    portada: { src: "assets/proyectos/velvet-club/invitacion-1.webp", label: "Velvet Club · invitación al evento" },
+    cabecera: { src: "assets/proyectos/velvet-club/invitacion-1.webp", label: "Velvet Club · invitación", pos: "50% 52%" },
     resumen: "Una marca de ropa con espíritu de club: conceptualicé un evento, planeé el contenido y dirigí una sesión de fotos cálida y cercana.",
     concepto: {
       titulo: "Una invitación, no un anuncio",
@@ -135,17 +150,19 @@ window.PROYECTOS = [
       ["Fotografía", "Locación, styling y dirección."],
       ["Reel", "Narrativa audiovisual de la marca."]
     ],
-    antes: { src: "", label: "Planeación / boceto" },
-    despues: { src: "", label: "Pieza final" },
+    antes: { src: "assets/proyectos/velvet-club/proceso-1.webp", label: "Detrás de cámaras" },
+    despues: { src: "assets/proyectos/velvet-club/foto-3.webp", label: "Fotografía final" },
     resultado: "Un evento con identidad propia, una sesión fotográfica que alimenta meses de contenido y un reel que resume el espíritu de la marca.",
     paleta: ["#C7425A", "#F3D3D8", "#7A1E2E", "#E9B8C0"],
     galeria: [
-      { tipo: "img", label: "Invitación al evento", ar: "3/4" },
-      { tipo: "img", label: "Pieza del evento", ar: "3/4" },
-      { tipo: "telefono", label: "Reel · concepto de marca" },
-      { tipo: "img", label: "Fotografía · sesión", ancho: true, ar: "16/10" },
-      { tipo: "img", label: "Fotografía · retrato", ar: "4/5" },
-      { tipo: "img", label: "Planeación de contenidos", completo: true, ar: "21/9" }
+      { tipo: "img", src: "assets/proyectos/velvet-club/invitacion-1.webp", label: "Invitación al evento de prelanzamiento", ar: "1012/1800" },
+      { tipo: "img", src: "assets/proyectos/velvet-club/invitacion-2.webp", label: "Evento de prelanzamiento · detalles", ar: "1012/1800" },
+      { tipo: "img", src: "assets/proyectos/velvet-club/foto-1.webp", label: "Fotografía · sesión en la montaña" },
+      { tipo: "img", src: "assets/proyectos/velvet-club/foto-2.webp", label: "Fotografía · las tres" },
+      { tipo: "img", src: "assets/proyectos/velvet-club/foto-3.webp", label: "Fotografía · cerezas" },
+      { tipo: "img", src: "assets/proyectos/velvet-club/foto-4.webp", label: "Fotografía · encaje" },
+      { tipo: "img", src: "assets/proyectos/velvet-club/proceso-1.webp", label: "Detrás de cámaras · dirección de la sesión" },
+      { tipo: "img", src: "assets/proyectos/velvet-club/proceso-2.webp", label: "Detrás de cámaras · el set" }
     ]
   },
   {
@@ -158,7 +175,8 @@ window.PROYECTOS = [
     herramientas: "Illustrator, InDesign",
     categorias: ["editorial"],
     color: "ph--ciruela",
-    portada: { src: "", label: "Portada · Museos de Pereira" },
+    portada: { src: "assets/proyectos/museos-pereira/folleto-2.webp", label: "Museos de Pereira · recorrido del arte" },
+    cabecera: { src: "assets/proyectos/museos-pereira/folleto-2.webp", label: "Museos de Pereira · recorrido del arte", pos: "50% 0%" },
     resumen: "Una ruta por los museos y galerías de Pereira en un solo flyer: mucha información, ordenada para que den ganas de salir a recorrer la ciudad.",
     concepto: {
       titulo: "¿Por qué hablar de arte en Pereira?",
@@ -170,14 +188,13 @@ window.PROYECTOS = [
       ["Componer", "Retícula, tipografía y color."],
       ["Conectar", "QR e interacción con lo digital."]
     ],
-    antes: { src: "", label: "Boceto de retícula" },
-    despues: { src: "", label: "Flyer final" },
+    antes: { src: "assets/proyectos/museos-pereira/boceto.webp", label: "Proceso en Illustrator" },
+    despues: { src: "assets/proyectos/museos-pereira/folleto-1.webp", label: "Folleto final", ar: "1600/1236" },
     resultado: "Un flyer que funciona como guía de bolsillo y como puerta a más información, pensado para circular impreso y en digital.",
     paleta: ["#6E1F2B", "#E8B04A", "#2F2A26", "#F1E4CC"],
     galeria: [
-      { tipo: "img", label: "Flyer · cara frontal", ancho: true, ar: "16/10" },
-      { tipo: "img", label: "Detalle · QR", ar: "4/5" },
-      { tipo: "img", label: "Flyer · mockup impreso", completo: true, ar: "21/9" }
+      { tipo: "img", src: "assets/proyectos/museos-pereira/folleto-1.webp", label: "Folleto · espacios y QR", completo: true, ar: "1600/1236" },
+      { tipo: "img", src: "assets/proyectos/museos-pereira/folleto-2.webp", label: "Folleto · recorrido del arte", completo: true, ar: "1600/1236" }
     ]
   },
   {
@@ -190,7 +207,7 @@ window.PROYECTOS = [
     herramientas: "Canva, Illustrator",
     categorias: ["identidad", "editorial"],
     color: "ph--mora",
-    portada: { src: "assets/proyectos/media-kit/portada.webp", label: "Portada · Media kit de Valeria Alvarado", ar: "16/9" },
+    portada: { src: "assets/proyectos/media-kit/portada.webp", label: "Portada · Media kit de Valeria Alvarado" },
     resumen: "El portafolio de Valeria Alvarado, cosmetóloga y creadora de contenido: quién es, su forma de conectar, su trabajo con marcas y sus planes, en una sola pieza rosa, cercana y llena de collage.",
     concepto: {
       titulo: "Un expediente que se abre",
@@ -217,37 +234,157 @@ window.PROYECTOS = [
     ]
   },
   {
-    slug: "proyecto-universitario",
-    titulo: "Piezas culturales",
-    cliente: "Proyecto universitario · UCC",
+    slug: "musica-del-alma",
+    titulo: "Música del alma",
+    cliente: "Producción audiovisual",
+    rol: "Concepto, dirección de arte y cámara principal",
     anio: "2024",
-    rol: "Identidad visual, piezas gráficas",
-    entregables: "Serie de piezas para redes",
-    herramientas: "Illustrator, Photoshop",
-    categorias: ["identidad", "redes"],
-    color: "ph--salvia",
-    portada: { src: "", label: "Portada · Proyecto universitario" },
-    resumen: "Una serie de piezas con identidad retro para anunciar planes culturales: El Parque de los Gatos, Save the Date y La Materna.",
-    concepto: {
-      titulo: "Nostalgia con orden",
-      texto: "Tomé la estética de los carteles y discos de los 70 (tipografías redondas, colores cálidos, texturas de impresión) y la llevé a un sistema para redes, para que cada pieza sea distinta pero claramente de la misma familia."
-    },
-    pasos: [
-      ["Referentes", "Carteles, discos y gráfica de los 70."],
-      ["Sistema", "Tipografía, color y retícula base."],
-      ["Serie", "Variaciones para cada plan."],
-      ["Ajuste", "Lectura en formato feed."]
-    ],
-    antes: { src: "", label: "Referentes" },
-    despues: { src: "", label: "Serie final" },
-    resultado: "Una identidad flexible que permite producir nuevas piezas sin perder coherencia.",
-    paleta: ["#D9822B", "#3E8C8A", "#C4B04A", "#F2E3C6"],
+    herramientas: "Illustrator",
+    entregables: "Propuesta de concepto, referencias, locaciones y rodaje",
+    concepto: { titulo: "Recuerdos de la Cali de los 70", texto: "Partimos de la Cali de los años 70 y de «¡Que viva la música!» de Andrés Caicedo para contar la historia de una chica que se reconecta con su madre, que falleció, a través de los recuerdos que encuentra de ella. Estuve en el concepto y fui la cámara principal y única del rodaje." },
+    antes: { src: "assets/proyectos/musica-del-alma/referencias-visuales.webp", label: "Referencias visuales" },
+    despues: { src: "https://i.ytimg.com/vi/3lxY1KhYqoY/maxresdefault.jpg", label: "Pieza final" },
+    categorias: ["direccion", "fotografia", "audiovisual"],
+    enlace: { url: "https://youtu.be/3lxY1KhYqoY", texto: "Ver en YouTube" },
+    color: "ph--ciruela",
+    portada: { src: "https://i.ytimg.com/vi/3lxY1KhYqoY/maxresdefault.jpg", label: "Música del alma", fijo: "16/9" },
+    resumen: "Inspirado en la Cali de los años 70 y en «¡Que viva la música!» de Andrés Caicedo: una chica se reconecta con su madre, que falleció, a través de los recuerdos que encuentra de ella de esa época.",
     galeria: [
-      { tipo: "img", label: "El Parque de los Gatos", ar: "4/5" },
-      { tipo: "img", label: "Save the Date", ar: "4/5" },
-      { tipo: "img", label: "La Materna", ar: "4/5" }
+      { tipo: "youtube", id: "3lxY1KhYqoY", label: "Música del alma", url: "https://youtu.be/3lxY1KhYqoY" },
+      { tipo: "img", src: "assets/proyectos/musica-del-alma/referencias-70s.webp", label: "Propuesta · referencias inspiradas en los 70", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/musica-del-alma/referencias-visuales.webp", label: "Propuesta · referencias visuales", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/musica-del-alma/titulos.webp", label: "Propuesta · referencias de títulos", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/musica-del-alma/locaciones.webp", label: "Propuesta · locaciones", ar: "16/9" }
     ]
   },
+  {
+    slug: "social-mind",
+    titulo: "Social Mind",
+    cliente: "Proyecto transmedia",
+    rol: "Identidad visual, diseño gráfico y editorial",
+    entregables: "Biblia transmedia, piezas para redes y portadas del podcast Ecos Digitales",
+    anio: "2024",
+    herramientas: "Illustrator, Photoshop, InDesign",
+    concepto: { titulo: "Redes en armonía, mentes en sintonía", texto: "Social Mind no busca prohibir ni rechazar las herramientas digitales, busca adaptación y manejo consciente. Presenta contenidos informativos y comparte experiencias reales de forma amigable y preventiva. Hice la identidad visual y toda la parte de diseño y editorial." },
+    categorias: ["editorial", "identidad", "redes"],
+    color: "ph--mora",
+    portada: { src: "assets/proyectos/social-mind/biblia-portada.webp", label: "Social Mind · biblia transmedia" },
+    resumen: "Un proyecto transmedia para transformar la forma en que vemos las herramientas digitales: no busca prohibirlas ni rechazarlas, sino aprender a usarlas de forma consciente.",
+    galeria: [
+      { tipo: "img", src: "assets/proyectos/social-mind/biblia-marca.webp", label: "Biblia transmedia · portada", ar: "1/1" },
+      { tipo: "img", src: "assets/proyectos/social-mind/biblia-indice.webp", label: "Biblia transmedia · índice", ar: "1/1" },
+      { tipo: "img", src: "assets/proyectos/social-mind/biblia-ecosistema.webp", label: "Síntesis narrativa · mapa transmedia", ar: "1/1" },
+      { tipo: "img", src: "assets/proyectos/social-mind/biblia-piezas.webp", label: "Propuesta de identidad visual", ar: "1/1" },
+      { tipo: "img", src: "assets/proyectos/social-mind/biblia-piezas-2.webp", label: "Piezas del ecosistema", ar: "1/1" },
+      { tipo: "img", src: "assets/proyectos/social-mind/post-1.webp", label: "Post · ¿Quiénes somos?", ar: "1/1" },
+      { tipo: "img", src: "assets/proyectos/social-mind/post-2.webp", label: "Post · Nuestro objetivo", ar: "1/1" },
+      { tipo: "img", src: "assets/proyectos/social-mind/podcast-2.webp", label: "Ecos Digitales · episodio 2", ar: "1/1" },
+      { tipo: "img", src: "assets/proyectos/social-mind/podcast-3.webp", label: "Ecos Digitales · episodio 3", ar: "1/1" }
+    ]
+  },
+  {
+    slug: "alba-lucia",
+    titulo: "Albalucía Ángel",
+    cliente: "Identidad y sitio web",
+    rol: "Dirección de arte, identidad visual, diseño web, fotografía y edición",
+    entregables: "Sello, paleta, ilustraciones, marcos, estampas, sesión fotográfica y sitio web",
+    anio: "2025",
+    herramientas: "Illustrator, Lightroom, Visual Studio Code",
+    concepto: { titulo: "Cartas que nunca se envían", texto: "Un proyecto para rendir homenaje a artistas de Pereira con una marca personal que lleve su esencia. Nuestra narrativa tiene otro personaje, Mariana, que se identifica con las obras de Albalucía y con su forma de escribir; al leerlas, le escribe cartas que nunca envía para expresar lo que siente y piensa. Desarrollé toda la parte gráfica y gráfica conceptual a partir de elementos análogos, y pinté en acuarela las ilustraciones de las flores." },
+    antes: { src: "assets/proyectos/alba-lucia/acuarelas.webp", label: "Acuarelas pintadas a mano" },
+    despues: { src: "assets/proyectos/alba-lucia/ilustraciones.webp", label: "Ilustraciones digitalizadas" },
+    categorias: ["direccion", "identidad", "fotografia", "web"],
+    color: "ph--salvia",
+    portada: { src: "assets/proyectos/alba-lucia/cartas-2.webp", label: "Albalucía Ángel · cartas" },
+    cabecera: { src: "assets/proyectos/alba-lucia/caja-1.webp", label: "Albalucía Ángel · la caja" },
+    resumen: "Un homenaje a Albalucía Ángel, artista de Pereira: su marca personal y una narrativa con cartas, cajas y flores en acuarela pintadas a mano.",
+    galeria: [
+      { tipo: "img", src: "assets/proyectos/alba-lucia/caja-1.webp", label: "Fotografía · la caja", ancho: true },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/caja-2.webp", label: "Fotografía · libretas" },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/cartas-2.webp", label: "Fotografía · la carta" },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/cartas-1.webp", label: "Fotografía · cartas y diario", ancho: true },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/caja-3.webp", label: "Fotografía · abrir la caja" },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/estampa-2.webp", label: "Estampa · flor" },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/estampa-1.webp", label: "Estampa · la caja" },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/web.webp", label: "Sitio web", completo: true },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/logo.webp", label: "Sello · versiones digital e impresa", ancho: true },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/paleta.webp", label: "Paleta" },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/ilustraciones.webp", label: "Ilustraciones", ancho: true },
+      { tipo: "img", src: "assets/proyectos/alba-lucia/sellos.webp", label: "Marcos" }
+    ]
+  },
+  {
+    slug: "nos-fui-pues-mijo",
+    titulo: "NosFui Pues Mijo",
+    cliente: "Magazine audiovisual",
+    rol: "Asistente de producción, identidad (logo)",
+    entregables: "Logo del programa y apoyo en la producción",
+    anio: "2025",
+    herramientas: "Illustrator",
+    concepto: { titulo: "La ruralidad del Eje Cafetero", texto: "NosFui es un magazine audiovisual y NosFui Pues Mijo fue su cuarta temporada. Quisimos mostrar distintos aspectos de la ruralidad: su cotidianidad y los planes que hay en el Eje Cafetero, principalmente en Risaralda, para conocer más la diversidad que nos ofrece. Los VTR Brújula cafetera y Raíces al fogón hacen parte de esta temporada." },
+    antes: { src: "assets/proyectos/nos-fui-pues-mijo/boceto-logo.webp", label: "Proceso del logo en Illustrator" },
+    despues: { src: "assets/proyectos/nos-fui-pues-mijo/logo.webp", label: "Logo final" },
+    categorias: ["audiovisual", "identidad"],
+    enlace: { url: "https://youtu.be/pH4I3-CPcwU", texto: "Ver el magazine completo" },
+    color: "ph--ciruela",
+    portada: { src: "assets/proyectos/nos-fui-pues-mijo/logo-pantalla.webp", label: "NosFui Pues Mijo · logo" },
+    resumen: "La cuarta temporada de NosFui, un magazine audiovisual sobre la ruralidad del Eje Cafetero: su cotidianidad y los planes que hay, sobre todo en Risaralda. Participé en la producción y diseñé el logo.",
+    galeria: [
+      { tipo: "youtube", id: "pH4I3-CPcwU", label: "NosFui Pues Mijo · magazine audiovisual", url: "https://youtu.be/pH4I3-CPcwU" },
+      { tipo: "img", src: "assets/proyectos/nos-fui-pues-mijo/logo.webp", label: "Logo", ar: "1013/928" },
+      { tipo: "img", src: "assets/proyectos/nos-fui-pues-mijo/logo-pantalla.webp", label: "Logo en pantalla", ancho: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/nos-fui-pues-mijo/frame-1.webp", label: "Detrás de cámaras · set", completo: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/nos-fui-pues-mijo/frame-2.webp", label: "Fotograma · conversación", ancho: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/nos-fui-pues-mijo/frame-3.webp", label: "Fotograma · escena", ar: "16/9" }
+    ]
+  },
+  {
+    slug: "brujula-cafetera",
+    titulo: "Brújula cafetera",
+    cliente: "VTR audiovisual",
+    rol: "Concepto, producción y edición de fotografía",
+    entregables: "VTR",
+    anio: "2025",
+    herramientas: "Lightroom",
+    concepto: { titulo: "El paisaje cultural cafetero", texto: "Un VTR de NosFui Pues Mijo enfocado en el paisaje cultural cafetero: los cultivos y el turismo del café. Estuve en el concepto, la producción y la edición de fotografía." },
+    antes: { src: "assets/proyectos/brujula-cafetera/detras-de-camaras.webp", label: "Detrás de cámaras" },
+    despues: { src: "assets/proyectos/brujula-cafetera/frame-2.webp", label: "Fotograma final" },
+    categorias: ["audiovisual"],
+    enlace: { url: "https://youtu.be/pH4I3-CPcwU?t=220", texto: "Ver en YouTube" },
+    color: "ph--salvia",
+    portada: { src: "assets/proyectos/brujula-cafetera/frame-1.webp", label: "Brújula cafetera · título", pos: "8% 50%" },
+    resumen: "Un VTR de NosFui Pues Mijo enfocado en el paisaje cultural cafetero: los cultivos y el turismo del café.",
+    galeria: [
+      { tipo: "youtube", id: "pH4I3-CPcwU", inicio: 220, label: "Brújula cafetera · desde el minuto 3:40", url: "https://youtu.be/pH4I3-CPcwU?t=220" },
+      { tipo: "img", src: "assets/proyectos/brujula-cafetera/frame-1.webp", label: "Cortinilla de título", completo: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/brujula-cafetera/frame-2.webp", label: "Fotograma · cosecha", ancho: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/brujula-cafetera/frame-3.webp", label: "Fotograma · tostado", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/brujula-cafetera/detras-de-camaras.webp", label: "Detrás de cámaras" }
+    ]
+  },
+  {
+    slug: "raices-al-fogon",
+    titulo: "Raíces al fogón",
+    cliente: "VTR audiovisual",
+    rol: "Concepto, producción y edición de fotografía",
+    entregables: "VTR",
+    anio: "2025",
+    herramientas: "Lightroom",
+    concepto: { titulo: "Lo que se hereda en la cocina", texto: "Un VTR de NosFui Pues Mijo sobre la gastronomía local, las historias que se viven en la cocina y las tradiciones que pasan de generación en generación. Estuve en el concepto, la producción y la edición de fotografía." },
+    categorias: ["audiovisual"],
+    enlace: { url: "https://youtu.be/pH4I3-CPcwU?t=738", texto: "Ver en YouTube" },
+    color: "ph--ciruela",
+    portada: { src: "assets/proyectos/raices-al-fogon/frame-1.webp", label: "Raíces al fogón · fotograma" },
+    resumen: "Un VTR de NosFui Pues Mijo sobre la gastronomía local, las historias que se viven en la cocina y las tradiciones que pasan de generación en generación.",
+    galeria: [
+      { tipo: "youtube", id: "pH4I3-CPcwU", inicio: 738, label: "Raíces al fogón · desde el minuto 12:18", url: "https://youtu.be/pH4I3-CPcwU?t=738" },
+      { tipo: "img", src: "assets/proyectos/raices-al-fogon/frame-titulo.webp", label: "Cortinilla de título", completo: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/raices-al-fogon/frame-1.webp", label: "Fotograma · el plato", ancho: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/raices-al-fogon/frame-2.webp", label: "Fotograma · en la cocina", ar: "16/9" }
+    ]
+  },
+
+
   {
     slug: "marca-personal",
     titulo: "Marca personal",
@@ -298,7 +435,7 @@ window.CONTACTO = {
   whatsappVisible: "+57 310 398 2677",
   instagram: "_thxale",
   correo: "designsbyalejandrac@gmail.com",
-  behance: "",           /* link a tu perfil; vacío = no se muestra */
+  behance: "https://www.behance.net/alecdesign5",
   tiktok: "https://www.tiktok.com/@aleewithluv",
   /* Link de ALMA, tu app de brief. Si queda vacío, los botones muestran un aviso. */
   alma: ""
