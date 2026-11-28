@@ -18,9 +18,29 @@
 }
 .nav.oculta { transform: translate(-50%, -140%); }
 .nav.con-sombra { box-shadow: 0 10px 30px -14px rgba(74, 37, 57, .35); }
-.logo { text-decoration: none; display: flex; flex-direction: column; line-height: .9; }
-.logo b { font-family: var(--f-titulo); font-weight: 400; font-size: 1.32rem; color: var(--ciruela); }
-.logo span { font-size: .55rem; letter-spacing: .3em; text-transform: uppercase; color: var(--salvia-700); font-weight: 600; margin-top: 3px; }
+.logo { text-decoration: none; display: flex; align-items: center; gap: 10px; line-height: 1; }
+.logo__marca { width: 50px; height: auto; flex: 0 0 auto; transition: transform .6s var(--rebote); }
+.logo:hover .logo__marca { transform: rotate(-10deg) scale(1.06); }
+.logo b { font-family: var(--f-titulo); font-weight: 400; font-size: 1.32rem; color: var(--ciruela); white-space: nowrap; }
+
+/* idioma y tema */
+.ajustes { display: flex; align-items: center; gap: 6px; }
+.ajuste { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid var(--color-borde); background: transparent; color: var(--ciruela); cursor: pointer; transition: background .3s, transform .4s var(--rebote); }
+.ajuste:hover { background: var(--mora-claro); transform: rotate(-8deg); }
+.ajuste:focus-visible { outline: 2px dashed var(--estado-foco); outline-offset: 3px; }
+.ajuste span { font-size: .66rem; font-weight: 700; letter-spacing: .08em; }
+.ajuste svg { width: 18px; height: 18px; }
+.ajuste__sol, [data-tema="oscuro"] .ajuste__luna { display: none; }
+[data-tema="oscuro"] .ajuste__sol { display: block; }
+.ajustes--menu { margin-top: 36px; gap: 12px; }
+.ajustes--menu .ajuste { width: 48px; height: 48px; color: var(--crema-base); border-color: rgba(237, 234, 224, .4); }
+.ajustes--menu .ajuste:hover { background: rgba(237, 234, 224, .12); }
+.nav .ajustes { padding-right: 4px; margin-right: 2px; border-right: 1px solid var(--color-borde); }
+@media (max-width: 600px) { .nav .ajustes { display: none; } .logo__marca { width: 42px; } .logo b { font-size: 1.15rem; } }
+@media (min-width: 601px) { .ajustes--menu { display: none; } }
+
+/* mientras se traduce al inglés, la página espera sin mostrarse */
+html.traduciendo body { visibility: hidden; }
 .nav__links { display: flex; gap: var(--esp-2); list-style: none; margin: 0; padding: 0; }
 .nav__links a {
   display: block; padding: .55em 1em; border-radius: var(--radio-pill); text-decoration: none;
@@ -262,3 +282,8 @@
 .modal__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-3); margin-top: var(--esp-5); }
 .modal__secundarias { display: flex; justify-content: center; align-items: center; gap: var(--esp-2); margin-top: var(--esp-5); font-size: var(--fs-pequeno); color: var(--salvia-700); }
 .modal__secundarias button { background: none; border: 0; padding: 4px; font: inherit; color: var(--ciruela); cursor: pointer; }
+
+/* con los botones de idioma y tema, el menú necesita aire: en pantallas medianas
+   el botón "Trabajemos" se esconde (Contacto sigue en el menú) */
+.nav__links a, .nav__cta { white-space: nowrap; }
+@media (max-width: 1100px) and (min-width: 601px) { .nav__cta { display: none; } }

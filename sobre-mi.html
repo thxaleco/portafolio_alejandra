@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sobre mí · Alejandra Correa</title>
+  <script>/* tema e idioma antes de pintar, para que no parpadee */try{var d=document.documentElement,g=function(k){return JSON.parse(localStorage.getItem(k)||"null")};if(g("ac-tema")==="oscuro")d.dataset.tema="oscuro";if(g("ac-idioma")==="en"){d.lang="en";d.classList.add("traduciendo");setTimeout(function(){d.classList.remove("traduciendo")},2500)}}catch(e){}</script>
   <meta name="description" content="Alejandra Correa, diseñadora crossmedia de Pereira. Propósito, arquetipos, proceso y lo que pasa detrás: habito, conceptualizo y materializo.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
@@ -13,7 +14,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="author" content="Alejandra Correa">
   <meta name="theme-color" content="#683651">
-  <link rel="icon" href="assets/estrella-mora.webp">
+  <link rel="icon" href="assets/marca/logo-ale.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/estrella-mora.webp">
   <link rel="preload" href="assets/fuentes/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Framework CSS: Bootstrap 5.3 (solo grilla y utilidades) -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.min.css">
@@ -25,6 +27,7 @@
   <link rel="stylesheet" href="css/04-moleculas.css">
   <link rel="stylesheet" href="css/05-organismos.css">
   <link rel="stylesheet" href="css/06-plantillas.css">
+  <link rel="stylesheet" href="css/07-tema-oscuro.css">
 </head>
 <body data-pagina="sobre-mi">
 <a class="visually-hidden-focusable saltar" href="#contenido">Saltar al contenido</a>
@@ -42,7 +45,7 @@
           <figcaption>Pereira, Colombia</figcaption>
         </figure>
         <img class="estrella" src="assets/estrella-oro.webp" alt="" style="right:-20px;top:-26px" data-girar=".1">
-        <img class="estrella" src="assets/estrella-mora.webp" alt="" style="right:14px;top:34px;width:48px" data-girar="-.08">
+        <span class="estrella estrella--marca" data-dibujo="estrella4" style="right:14px;top:34px;width:48px" data-girar="-.08"></span>
         <img class="flor" src="assets/flor.webp" alt="" style="left:-50px;bottom:-50px;width:170px;transform:rotate(-14deg)">
       </div></div>
       <div class="col-12 col-lg-7"><div>
@@ -101,32 +104,47 @@
         <p data-anim="subir">Un poco de los procesos: mi espacio de trabajo, los bocetos, los rodajes y el papel antes de la pantalla. Mueve las fotos y míralas de cerca.</p>
       </div>
       <div class="bts" data-anim="subir" aria-label="Fotos de lo que pasa detrás: puedes arrastrarlas">
-        <figure class="polaroid bts__foto" data-arrastrable style="--x:4%;--y:8%;--mx:2%;--my:0%;--r:-5deg;z-index:10">
+        <figure class="polaroid bts__foto" data-arrastrable style="--x:1%;--y:0%;--mx:2%;--my:0%;--r:-5deg;z-index:10">
           <span class="cinta"></span>
-          <div class="ph ph--salvia" style="--ar:4/5" data-label="Foto · mi mesa de trabajo"></div>
-          <figcaption>mi mesa de trabajo</figcaption>
+          <div class="ph ph--natural"><img src="assets/proyectos/danny-road/detras-de-camaras.webp" alt="Detrás de cámaras del videoclip Noche de sábado de Danny Road" loading="lazy" draggable="false"></div>
+          <figcaption>el set de Noche de sábado</figcaption>
         </figure>
-        <figure class="polaroid bts__foto" data-arrastrable style="--x:24%;--y:30%;--mx:50%;--my:10%;--r:4deg;z-index:11">
+        <figure class="polaroid bts__foto" data-arrastrable style="--x:21%;--y:3%;--mx:50%;--my:4%;--r:4deg;z-index:11">
           <span class="cinta cinta--mora"></span>
-          <div class="ph ph--crema" style="--ar:1/1" data-label="Foto · bocetos a mano"></div>
-          <figcaption>bocetos a mano</figcaption>
+          <div class="ph ph--natural"><img src="assets/proyectos/velvet-club/proceso-1.webp" alt="Dirigiendo la sesión de fotos de Velvet Club" loading="lazy" draggable="false"></div>
+          <figcaption>dirigiendo la sesión de Velvet</figcaption>
         </figure>
-        <figure class="polaroid bts__foto" data-arrastrable style="--x:44%;--y:4%;--mx:4%;--my:28%;--r:-2deg;z-index:12">
+        <figure class="polaroid bts__foto" data-arrastrable style="--x:41%;--y:0%;--mx:2%;--my:20%;--r:-3deg;z-index:12">
           <span class="cinta"></span>
-          <div class="ph ph--ciruela" style="--ar:4/5" data-label="Foto · en rodaje"></div>
-          <figcaption>en rodaje</figcaption>
+          <div class="ph ph--natural"><img src="assets/proyectos/alba-lucia/acuarelas.webp" alt="Acuarelas pintadas a mano para el proyecto de Albalucía Ángel" loading="lazy" draggable="false"></div>
+          <figcaption>acuarelas para Albalucía</figcaption>
         </figure>
-        <figure class="polaroid bts__foto" data-arrastrable style="--x:63%;--y:26%;--mx:50%;--my:38%;--r:6deg;z-index:13">
+        <figure class="polaroid bts__foto" data-arrastrable style="--x:61%;--y:3%;--mx:50%;--my:24%;--r:6deg;z-index:13">
           <span class="cinta cinta--mora"></span>
-          <div class="ph ph--mora" style="--ar:1/1" data-label="Foto · papel y tijeras"></div>
-          <figcaption>papel y tijeras</figcaption>
+          <div class="ph ph--natural"><img src="assets/proyectos/nos-fui-pues-mijo/boceto-logo.webp" alt="Proceso del logo de NosFui Pues Mijo en Illustrator" loading="lazy" draggable="false"></div>
+          <figcaption>el logo de NosFui en Illustrator</figcaption>
         </figure>
-        <figure class="polaroid bts__foto" data-arrastrable style="--x:81%;--y:6%;--mx:22%;--my:56%;--r:-4deg;z-index:14">
+        <figure class="polaroid bts__foto" data-arrastrable style="--x:80%;--y:0%;--mx:2%;--my:40%;--r:-4deg;z-index:14">
           <span class="cinta"></span>
-          <div class="ph ph--salvia" style="--ar:4/5" data-label="Foto · sesión de fotos"></div>
-          <figcaption>sesión de fotos</figcaption>
+          <div class="ph ph--natural"><img src="assets/proyectos/brujula-cafetera/detras-de-camaras.webp" alt="Rodaje del VTR Brújula cafetera" loading="lazy" draggable="false"></div>
+          <figcaption>rodaje de Brújula cafetera</figcaption>
         </figure>
-        <img class="mesa__deco" src="assets/estrella-oro.webp" alt="" style="left:36%;top:78%;width:46px;transform:rotate(16deg)">
+        <figure class="polaroid bts__foto" data-arrastrable style="--x:12%;--y:44%;--mx:50%;--my:44%;--r:3deg;z-index:15">
+          <span class="cinta cinta--mora"></span>
+          <div class="ph ph--natural"><img src="assets/proyectos/velvet-club/proceso-2.webp" alt="Detrás de cámaras de la sesión de Velvet Club" loading="lazy" draggable="false"></div>
+          <figcaption>el set de Velvet</figcaption>
+        </figure>
+        <figure class="polaroid bts__foto" data-arrastrable style="--x:40%;--y:47%;--mx:2%;--my:60%;--r:-2deg;z-index:16">
+          <span class="cinta"></span>
+          <div class="ph ph--natural"><img src="assets/proyectos/museos-pereira/boceto.webp" alt="Proceso del folleto Museos de Pereira en Illustrator" loading="lazy" draggable="false"></div>
+          <figcaption>el folleto de Museos en Illustrator</figcaption>
+        </figure>
+        <figure class="polaroid bts__foto" data-arrastrable style="--x:68%;--y:44%;--mx:50%;--my:64%;--r:5deg;z-index:17">
+          <span class="cinta cinta--mora"></span>
+          <div class="ph ph--natural"><img src="assets/proyectos/nos-fui-pues-mijo/frame-1.webp" alt="Detrás de cámaras del set de NosFui Pues Mijo" loading="lazy" draggable="false"></div>
+          <figcaption>en el set de NosFui</figcaption>
+        </figure>
+        <img class="mesa__deco" src="assets/estrella-oro.webp" alt="" style="left:50%;top:44%;width:46px;transform:rotate(16deg)">
       </div>
     </div>
   </section>
@@ -176,7 +194,10 @@
 </main>
 <!-- Datos y núcleo -->
 <script src="js/datos.js"></script>
+<script src="js/i18n/en.js"></script>
 <script src="js/nucleo.js"></script>
+<script src="js/base/marca.js"></script>
+<script src="js/base/idioma.js"></script>
 <!-- Átomos, base y moléculas -->
 <script src="js/atomos/medio.js"></script>
 <script src="js/base/animaciones.js"></script>
@@ -186,6 +207,7 @@
 <!-- Organismos -->
 <script src="js/organismos/estrellas.js"></script>
 <script src="js/organismos/estructura.js"></script>
+<script src="js/organismos/preferencias.js"></script>
 <script src="js/organismos/navegacion.js"></script>
 <script src="js/organismos/transiciones.js"></script>
 <script src="js/organismos/cursor.js"></script>

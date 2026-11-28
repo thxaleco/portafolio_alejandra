@@ -14,16 +14,25 @@
   ];
   const actual = pagina === "proyecto" ? "proyectos" : pagina;
 
+  // botones de idioma y tema (van en la barra y, en celular, dentro del menú)
+  const ajustes = () => `
+    <button class="ajuste ajuste--idioma" type="button" data-idioma aria-label="Ver la página en inglés" title="English"><span>EN</span></button>
+    <button class="ajuste ajuste--tema" type="button" data-tema aria-label="Cambiar a tema oscuro" title="Tema oscuro">
+      <svg class="ajuste__luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></svg>
+      <svg class="ajuste__sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>`;
+
   function chrome() {
     const nav = document.createElement("header");
     nav.innerHTML = `
       <div class="progreso" aria-hidden="true"></div>
       <nav class="nav" aria-label="Principal">
-        <a class="logo" href="index.html" aria-label="Alejandra Correa, inicio"><b>Alejandra Correa</b><span>Diseñadora crossmedia</span></a>
+        <a class="logo" href="index.html" aria-label="Ale Correa, inicio">${AC.dibujo("logo", "logo__marca")}<b>Ale Correa</b></a>
         <ul class="nav__links">
           ${paginas.map(p => `<li><a href="${p[0]}"${p[2] === actual ? ' aria-current="page"' : ""}>${p[1]}</a></li>`).join("")}
         </ul>
         <div class="nav__der">
+          <div class="ajustes">${ajustes()}</div>
           <button class="contador-estrellas" type="button" title="Estrellas encontradas" aria-label="Estrellas encontradas"><img src="assets/estrella-oro.webp" alt=""><span class="contador-num">0/5</span></button>
           <a class="btn nav__cta" href="contacto.html">Trabajemos ${I.flecha}</a>
           <button class="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -31,6 +40,7 @@
       </nav>
       <div class="menu-movil" aria-hidden="true">
         ${paginas.map((p, i) => `<a href="${p[0]}">${i % 2 ? "<em>" + p[1] + "</em>" : p[1]}</a>`).join("")}
+        <div class="ajustes ajustes--menu">${ajustes()}</div>
         <p class="menu-movil__pie">@${C.instagram} · ${C.whatsappVisible}</p>
         <img class="flor-deco" src="assets/flor.webp" alt="">
       </div>`;

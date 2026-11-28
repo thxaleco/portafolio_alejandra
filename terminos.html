@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Términos y condiciones · Alejandra Correa</title>
+  <script>/* tema e idioma antes de pintar, para que no parpadee */try{var d=document.documentElement,g=function(k){return JSON.parse(localStorage.getItem(k)||"null")};if(g("ac-tema")==="oscuro")d.dataset.tema="oscuro";if(g("ac-idioma")==="en"){d.lang="en";d.classList.add("traduciendo");setTimeout(function(){d.classList.remove("traduciendo")},2500)}}catch(e){}</script>
   <meta name="description" content="Condiciones de uso del portafolio web de Alejandra Correa.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
@@ -13,7 +14,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="author" content="Alejandra Correa">
   <meta name="theme-color" content="#683651">
-  <link rel="icon" href="assets/estrella-mora.webp">
+  <link rel="icon" href="assets/marca/logo-ale.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/estrella-mora.webp">
   <link rel="preload" href="assets/fuentes/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Framework CSS: Bootstrap 5.3 (solo grilla y utilidades) -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.min.css">
@@ -25,6 +27,7 @@
   <link rel="stylesheet" href="css/04-moleculas.css">
   <link rel="stylesheet" href="css/05-organismos.css">
   <link rel="stylesheet" href="css/06-plantillas.css">
+  <link rel="stylesheet" href="css/07-tema-oscuro.css">
 </head>
 <body data-pagina="legal">
 <a class="visually-hidden-focusable saltar" href="#contenido">Saltar al contenido</a>
@@ -73,7 +76,10 @@
 </main>
 <!-- Datos y núcleo -->
 <script src="js/datos.js"></script>
+<script src="js/i18n/en.js"></script>
 <script src="js/nucleo.js"></script>
+<script src="js/base/marca.js"></script>
+<script src="js/base/idioma.js"></script>
 <!-- Átomos, base y moléculas -->
 <script src="js/atomos/medio.js"></script>
 <script src="js/base/animaciones.js"></script>
@@ -83,6 +89,7 @@
 <!-- Organismos -->
 <script src="js/organismos/estrellas.js"></script>
 <script src="js/organismos/estructura.js"></script>
+<script src="js/organismos/preferencias.js"></script>
 <script src="js/organismos/navegacion.js"></script>
 <script src="js/organismos/transiciones.js"></script>
 <script src="js/organismos/cursor.js"></script>

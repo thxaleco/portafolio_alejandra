@@ -8,7 +8,11 @@
   "use strict";
   const pasos = [
     ["chrome", AC.chrome],
+    ["dibujos", AC.dibujos],
+    ["preferencias", AC.preferencias],
+    ["idioma", AC.idiomaIniciar],
     ["página " + AC.pagina, AC.paginas[AC.pagina]],
+    ["dibujos de la página", AC.dibujos],
     ["marquees", AC.marquees],
     ["navegacion", AC.navegacion],
     ["cursor", AC.cursor],

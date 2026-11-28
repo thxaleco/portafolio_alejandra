@@ -27,7 +27,7 @@
                 </div>
               </div>
             </div>`]);
-    if (p.resultado) b.push(["Resultado", `<div><h2 class="titulo-anim">Lo que quedó</h2><p data-anim="subir">${p.resultado}</p></div>`]);
+    if (p.resultado) b.push(["Resultado", `<div><h2 class="titulo-anim">Así se materializó</h2><p data-anim="subir">${p.resultado}</p></div>`]);
     return b.map((x, k) => `<section class="bloque">
             <div class="bloque__num" data-anim="izq">${String(k + 1).padStart(2, "0")}<small>${x[0]}</small></div>
             ${x[1]}
@@ -38,7 +38,9 @@
     const raiz = $("#ficha");
     const render = () => {
       const PR = window.PROYECTOS;
-      const slug = decodeURIComponent(location.hash.slice(1));
+      let slug = decodeURIComponent(location.hash.slice(1));
+      // los dos VTR ahora son un solo proyecto: los enlaces viejos siguen funcionando
+      if (slug === "brujula-cafetera" || slug === "raices-al-fogon") slug = "vtr-nosfui";
       let i = PR.findIndex(p => p.slug === slug); if (i < 0) i = 0;
       const p = PR[i], sig = PR[(i + 1) % PR.length];
       document.title = `${p.titulo} · Alejandra Correa`;
@@ -62,7 +64,7 @@
               <div class="marco">
                 ${medio(Object.assign({ ar: "16/8" }, p.cabecera || p.portada, { natural: true }), p.color)}
               </div>
-              <img class="estrella" src="assets/estrella-oro.webp" alt="" style="right:-8px;top:-30px" data-girar=".08">
+              <span class="estrella estrella--marca" data-dibujo="estrella2" style="right:-8px;top:-30px" data-girar=".08"></span>
             </div>
           </div>
         </section>
@@ -71,12 +73,12 @@
           
           <section class="galeria" style="padding-bottom:90px">
             ${p.galeria.map((g, k) => g.tipo === "scroll" && g.src
-              ? `<div class="${g.completo ? "completo" : g.ancho ? "ancho" : ""}" data-anim="subir"><figure class="marco galeria-scroll" style="--r:${rot[k] * .5}deg;--alto:${g.alto || "520px"}"><div class="galeria-scroll__ventana" tabindex="0" aria-label="${g.label}: desplázate para verla completa"><img src="${g.src}" alt="${g.label}" loading="lazy"></div><figcaption>${g.label} · desliza para recorrerla ↓</figcaption></figure></div>`
+              ? `<div class="${g.completo ? "completo" : g.ancho ? "ancho" : ""}" data-anim="subir"><figure class="marco galeria-scroll" style="--r:${rot[k % rot.length] * .5}deg;--alto:${g.alto || "520px"}"><div class="galeria-scroll__ventana" tabindex="0" aria-label="${g.label}: desplázate para verla completa"><img src="${g.src}" alt="${g.label}" loading="lazy"></div><figcaption>${g.label} · desliza para recorrerla ↓</figcaption></figure></div>`
               : g.tipo === "youtube"
               ? `<div class="completo" data-anim="subir"><figure class="marco video-yt">${AC.youtube(g)}<figcaption>${g.label}${g.url ? ` · <a class="enlace" href="${g.url}" target="_blank" rel="noopener">Ver completo en YouTube ↗</a>` : ""}</figcaption></figure></div>`
               : g.tipo === "telefono"
               ? `<div data-anim="caer" style="--r:${rot[k]}deg"><div class="telefono" style="--r:${rot[k] * 1.5}deg">${medio(Object.assign({ video: true }, g), p.color)}</div></div>`
-              : `<div class="${g.completo ? "completo" : g.ancho ? "ancho" : ""}" data-anim="subir" style="--d:${(k % 3) * .1}s"><div class="marco" style="--r:${rot[k] * .5}deg">${medio(Object.assign({ video: g.tipo === "video", natural: true }, g), p.color)}</div></div>`).join("")}
+              : `<div class="${g.completo ? "completo" : g.ancho ? "ancho" : ""}" data-anim="subir" style="--d:${(k % 3) * .1}s"><div class="marco" style="--r:${rot[k % rot.length] * .5}deg">${medio(Object.assign({ video: g.tipo === "video", natural: true }, g), p.color)}</div></div>`).join("")}
           </section>
         </div>
         <a class="siguiente" href="proyecto.html#${sig.slug}" data-cursor="ver" data-cursor-txt="Siguiente">

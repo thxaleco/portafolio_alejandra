@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contacto · Alejandra Correa</title>
+  <script>/* tema e idioma antes de pintar, para que no parpadee */try{var d=document.documentElement,g=function(k){return JSON.parse(localStorage.getItem(k)||"null")};if(g("ac-tema")==="oscuro")d.dataset.tema="oscuro";if(g("ac-idioma")==="en"){d.lang="en";d.classList.add("traduciendo");setTimeout(function(){d.classList.remove("traduciendo")},2500)}}catch(e){}</script>
   <meta name="description" content="Escríbele a Alejandra Correa para tu próximo proyecto de marca, editorial, fotografía o audiovisual.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
@@ -13,7 +14,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="author" content="Alejandra Correa">
   <meta name="theme-color" content="#683651">
-  <link rel="icon" href="assets/estrella-mora.webp">
+  <link rel="icon" href="assets/marca/logo-ale.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/estrella-mora.webp">
   <link rel="preload" href="assets/fuentes/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Framework CSS: Bootstrap 5.3 (solo grilla y utilidades) -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap-grid.min.css">
@@ -25,6 +27,7 @@
   <link rel="stylesheet" href="css/04-moleculas.css">
   <link rel="stylesheet" href="css/05-organismos.css">
   <link rel="stylesheet" href="css/06-plantillas.css">
+  <link rel="stylesheet" href="css/07-tema-oscuro.css">
 </head>
 <body data-pagina="contacto">
 <a class="visually-hidden-focusable saltar" href="#contenido">Saltar al contenido</a>
@@ -34,8 +37,8 @@
       <h1 class="titulo-anim">Empecemos <em>a conversar</em></h1>
       <p class="lead" data-anim="subir" style="--d:.3s">Hay dos caminos. Si tienes un proyecto, cuéntamelo en ALMA, mi app de brief. Si es algo rápido, escríbeme directo por donde prefieras.</p>
     </div>
-    <img class="estrella" src="assets/estrella-mora.webp" alt="" style="right:12%;top:150px" data-parallax="1" data-girar=".1">
-    <img class="estrella" src="assets/estrella-oro.webp" alt="" style="right:6%;top:210px;width:48px" data-parallax="1.5" data-girar="-.08">
+    <span class="estrella estrella--marca" data-dibujo="estrella1" style="right:12%;top:150px" data-parallax="1" data-girar=".1"></span>
+    <span class="estrella estrella--marca" data-dibujo="estrella4" style="right:6%;top:210px;width:48px" data-parallax="1.5" data-girar="-.08"></span>
   </section>
 
   <section class="caminos-fondo puntos-bottom" style="background:var(--crema)"><div class="contenedor caminos" style="padding-bottom:120px">
@@ -118,7 +121,10 @@
 </main>
 <!-- Datos y núcleo -->
 <script src="js/datos.js"></script>
+<script src="js/i18n/en.js"></script>
 <script src="js/nucleo.js"></script>
+<script src="js/base/marca.js"></script>
+<script src="js/base/idioma.js"></script>
 <!-- Átomos, base y moléculas -->
 <script src="js/atomos/medio.js"></script>
 <script src="js/base/animaciones.js"></script>
@@ -128,6 +134,7 @@
 <!-- Organismos -->
 <script src="js/organismos/estrellas.js"></script>
 <script src="js/organismos/estructura.js"></script>
+<script src="js/organismos/preferencias.js"></script>
 <script src="js/organismos/navegacion.js"></script>
 <script src="js/organismos/transiciones.js"></script>
 <script src="js/organismos/cursor.js"></script>
