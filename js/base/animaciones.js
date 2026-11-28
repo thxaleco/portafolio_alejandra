@@ -10,6 +10,7 @@
     $$(".titulo-anim").forEach(t => {
       if (t.dataset.partido) return;
       t.dataset.partido = 1;
+      if (AC.traducir) AC.traducir(t);   // en inglés: traducir antes de partir en palabras
       let i = 0;
       const recorrer = nodo => {
         Array.from(nodo.childNodes).forEach(n => {
