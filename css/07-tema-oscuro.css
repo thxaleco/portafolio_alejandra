@@ -1,0 +1,82 @@
+/* =========================================================
+   TEMA OSCURO · se activa con <html data-tema="oscuro">
+   Alejandra Correa · Portafolio
+
+   La idea: el papel crema pasa a ser un ciruela casi negro y la
+   tinta ciruela pasa a ser rosa claro. Como los componentes usan
+   los colores semánticos (--crema, --ciruela, --mora…), basta con
+   cambiarlos aquí.
+   Las superficies que ya eran oscuras (secciones ciruela, footer,
+   menú, claquetas, cámara) conservan sus colores de siempre.
+   ========================================================= */
+[data-tema="oscuro"] {
+  color-scheme: dark;
+  --crema: #1E1619;            /* fondo de la página */
+  --crema-claro: #281E23;      /* tarjetas y fondos alternos */
+  --crema-oscuro: #16100F;     /* fondos hundidos */
+  --ciruela: #E3C6D4;          /* títulos, botones y enlaces */
+  --ciruela-oscuro: #F0DDE6;
+  --mora: #C99BB2;
+  --mora-claro: #47293A;       /* fondos suaves (hover, chips) */
+  --salvia: #A3AF96;
+  --salvia-claro: #343B2E;
+  --salvia-700: #B6C0AB;       /* etiquetas en mayúscula */
+  --blanco: #F4EFE7;           /* papel de polaroids y notas: sigue siendo papel */
+
+  --color-fondo: var(--crema);
+  --color-fondo-alterno: var(--crema-claro);
+  --color-texto: #E6DDD8;
+  --color-borde: rgba(227, 198, 212, .2);
+  --estado-foco: #E3C6D4;
+  --estado-deshabilitado: #3A2E33;
+
+  --trazo-claro: #AE7F97;      /* logo y estrellas: relleno mora */
+  --trazo-oscuro: #E3C6D4;     /* logo y estrellas: contorno rosa claro */
+
+  --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 24px -8px rgba(0, 0, 0, .55);
+  --sombra-alta: 0 2px 4px rgba(0, 0, 0, .35), 0 24px 48px -16px rgba(0, 0, 0, .7);
+}
+
+/* transición suave solo mientras se cambia de tema */
+.cambiando-tema body, .cambiando-tema body * { transition: background-color .45s, color .45s, border-color .45s, fill .45s !important; }
+
+/* papel y grano del fondo */
+[data-tema="oscuro"] body::before { mix-blend-mode: soft-light; opacity: .22; }
+[data-tema="oscuro"] body::after { opacity: .1; }
+
+/* barra de navegación */
+[data-tema="oscuro"] .nav { background: rgba(30, 22, 25, .8); border-color: rgba(227, 198, 212, .16); }
+[data-tema="oscuro"] .nav.con-sombra { box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .7); }
+[data-tema="oscuro"] .hamburguesa span { background: #1E1619; }
+
+/* superficies que ya eran oscuras: conservan la paleta de siempre */
+[data-tema="oscuro"] :is(.oscura, .footer, .menu-movil, .habilidades-ciruela, .camino-alma, .paso3--final, .claqueta-proy, .adorno-camara, .adorno-claqueta, .transicion, .toast,
+  /* papel claro: polaroids, marcos y hojas. El papel sigue siendo papel y su texto, tinta oscura */
+  .mesa__item .marco, .polaroid, .recorte, .tarjeta-proy .marco, .galeria .marco, .ficha-portada .marco, .antes-despues,
+  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .ds-color, .ds-pagina) {
+  --crema: #EDEAE0; --crema-claro: #F3F3F2; --crema-oscuro: #E2DDCF;
+  --ciruela: #683651; --mora: #AE7F97; --mora-claro: #E0C3D1;
+  --salvia: #849078; --salvia-claro: #C9CFBF; --salvia-700: #596350;
+  --color-texto: #602F47; --color-borde: rgba(104, 54, 81, .2);
+  --trazo-claro: #AE7F97; --trazo-oscuro: #683651;
+}
+/* …pero un poco más hundidas, para que no brillen sobre el fondo oscuro */
+[data-tema="oscuro"] :is(.oscura, .habilidades-ciruela, .camino-alma, .paso3--final) { background: #4E2539; }
+[data-tema="oscuro"] .transicion__hoja { background: #3F1F30; }
+[data-tema="oscuro"] .menu-movil { background: #3F1F30; }
+[data-tema="oscuro"] .footer { background: #18201A; }
+
+[data-tema="oscuro"] .nota:nth-child(4n+4) { background: #E6DDB8; }
+
+/* primera sección de la lista de proyectos */
+[data-tema="oscuro"] .sec-proy--primera::before { background: #2A1F24; }
+[data-tema="oscuro"] .ventana-proy__barra span { background: #33272C; }
+
+/* fondos que estaban fijos en claro */
+[data-tema="oscuro"] .barra-manifiesto--salvia { background: #343B2E; }
+[data-tema="oscuro"] .carpeta--mora .carpeta__cuerpo { --fc: #47293A; }
+[data-tema="oscuro"] .barra-proy { background: rgba(40, 30, 35, .92); border-color: var(--color-borde); }
+/* el texto del papel claro hereda la tinta oscura */
+[data-tema="oscuro"] :is(.mesa__item .marco, .polaroid, .recorte, .tarjeta-proy .marco, .galeria .marco, .ficha-portada .marco, .antes-despues,
+  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .ds-color, .ds-pagina) { color: var(--color-texto); }
+[data-tema="oscuro"] .vista.activa { background: var(--mora-claro); }
