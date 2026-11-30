@@ -575,7 +575,8 @@ window.EN = {
  "Reel de Bloom Store": "Bloom Store reel",
  "Reel de Velvet Club": "Velvet Club reel",
  "Ver en Instagram ↗": "Watch on Instagram ↗",
- "2025 – 2026": "2025 – 2026"
+ "2025 – 2026": "2025 – 2026",
+ "Lo que he <em>materializado</em>": "What I've <em>materialized</em>"
 };
 
 /* textos que cambian: conteos, "Abrir …", colores, etiquetas con número */

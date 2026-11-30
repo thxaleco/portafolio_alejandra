@@ -841,3 +841,6 @@ html { scroll-padding-top: 190px; }
 .reel-ig:hover .ph img { transform: scale(1.04); }
 .reel-ig:hover .reel-ig__play { transform: translate(-50%, -50%) scale(1.1); }
 .reel-ig:focus-visible { outline: 2px dashed var(--estado-foco); outline-offset: 6px; }
+
+/* Inicio: las fotos sueltas sin el fondo de la mesa (solo fotos y adornos) */
+.mesa.mesa--inicio { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
