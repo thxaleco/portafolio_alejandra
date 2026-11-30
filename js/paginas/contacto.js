@@ -11,7 +11,7 @@
     $$("[data-c]").forEach(el => {
       const k = el.dataset.c;
       const map = {
-        whatsapp: ["https://wa.me/" + C.whatsapp, C.whatsappVisible],
+        whatsapp: [AC.wa(), "Abrir chat"],
         instagram: ["https://instagram.com/" + C.instagram, "@" + C.instagram],
         correo: ["mailto:" + C.correo, C.correo],
         behance: [C.behance, "Ver perfil"],
@@ -33,14 +33,14 @@
       if (sm) sm.textContent = map[1];
     });
 
-    // Botones de copiar (WhatsApp y correo)
+    // Botón de copiar el correo
     $$("[data-copiar]").forEach(b => b.addEventListener("click", async () => {
-      const v = b.dataset.copiar === "correo" ? C.correo : C.whatsappVisible;
+      const v = C.correo;
       try {
         await navigator.clipboard.writeText(v);
-        toast(`Copiado: ${v}`);
-        b.textContent = "¡Listo!";
-        setTimeout(() => b.textContent = "Copiar", 1800);
+        toast(`${AC.t("Copiado:")} ${v}`);
+        b.textContent = AC.t("¡Listo!");
+        setTimeout(() => b.textContent = AC.t("Copiar"), 1800);
       } catch (e) { toast(v); }
     }));
   };

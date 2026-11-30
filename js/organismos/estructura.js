@@ -41,7 +41,7 @@
       <div class="menu-movil" aria-hidden="true">
         ${paginas.map((p, i) => `<a href="${p[0]}">${i % 2 ? "<em>" + p[1] + "</em>" : p[1]}</a>`).join("")}
         <div class="ajustes ajustes--menu">${ajustes()}</div>
-        <p class="menu-movil__pie">@${C.instagram} · ${C.whatsappVisible}</p>
+        <p class="menu-movil__pie">@${C.instagram}</p>
         <img class="flor-deco" src="assets/flor.webp" alt="">
       </div>`;
     const saltar = $(".saltar");
@@ -68,12 +68,12 @@
               ${C.behance ? `<li><a href="${C.behance}" target="_blank" rel="noopener">Behance</a></li>` : ""}
               ${C.tiktok ? `<li><a href="${C.tiktok}" target="_blank" rel="noopener">TikTok</a></li>` : ""}
               ${C.correo ? `<li><a href="mailto:${C.correo}">Correo</a></li>` : ""}
-              <li><a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="${AC.wa()}" target="_blank" rel="noopener">WhatsApp</a></li>
             </ul>
           </div>
           <div class="col-12 col-lg-4">
             <div class="footer__app">
-              <h4>ALMA · mi app de brief</h4>
+              <h4>${AC.dibujo("alma", "footer__alma")}ALMA · mi app de brief</h4>
               <p>Cuéntame tu proyecto a tu ritmo: ALMA te guía con las preguntas necesarias.</p>
               <a class="btn btn--crema" href="#" data-alma>Descargar app ${I.flecha}</a>
             </div>

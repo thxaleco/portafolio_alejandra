@@ -46,5 +46,7 @@ window.AC = window.AC || { paginas: {} };
     const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
     return (r * 299 + g * 587 + b * 114) / 1000 > 150;
   }
-  Object.assign(AC, { $, $$, reduce, finePointer, pagina, C, store, I, rot, luz });
+  // enlace a WhatsApp con el mensaje de saludo ya escrito (en inglés si la página está en inglés)
+  const wa = () => "https://wa.me/" + C.whatsapp + (C.whatsappMensaje ? "?text=" + encodeURIComponent(AC.t ? AC.t(C.whatsappMensaje) : C.whatsappMensaje) : "");
+  Object.assign(AC, { $, $$, reduce, finePointer, pagina, C, store, I, rot, luz, wa });
 })(window.AC);

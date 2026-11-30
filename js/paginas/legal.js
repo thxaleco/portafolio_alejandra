@@ -11,7 +11,7 @@
     $$("[data-legal]").forEach(a => {
       const k = a.dataset.legal;
       if (k === "correo") { a.href = "mailto:" + C.correo; a.textContent = a.textContent.includes("@") ? C.correo : a.textContent; }
-      if (k === "whatsapp") { a.href = "https://wa.me/" + C.whatsapp; a.target = "_blank"; a.rel = "noopener"; }
+      if (k === "whatsapp") { a.href = AC.wa(); a.target = "_blank"; a.rel = "noopener"; }
     });
   };
 
