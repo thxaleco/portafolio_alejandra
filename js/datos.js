@@ -17,6 +17,7 @@ window.PROYECTOS = [
     entregables: "Logo, piezas para redes, catálogo PDF y web, reel",
     herramientas: "Illustrator, InDesign, Lightroom, CapCut",
     categorias: ["identidad", "piezas", "editorial", "audiovisual"],
+    enlace: { url: "https://www.instagram.com/reel/Dcy8AifBgAV/", texto: "Ver el reel en Instagram" },
     color: "ph--mora",
     portada: { src: "assets/proyectos/bloom-store/post-3.webp", label: "Bloom Store · post de producto" },
     cabecera: { src: "assets/proyectos/bloom-store/catalogo-4.webp", label: "Bloom Store · catálogo de aretes", pos: "50% 60%" },
@@ -36,6 +37,7 @@ window.PROYECTOS = [
     resultado: "Un ecosistema visual que crece con la marca: piezas para redes con identidad propia, un catálogo que funciona en PDF y en web, y un reel tipo vlog que muestra la marca desde adentro.",
     paleta: ["#B9A6E0", "#E9E3F7", "#6B5A9E", "#F6F2FB"],
     galeria: [
+      { tipo: "reel", src: "assets/proyectos/bloom-store/post-2.webp", label: "Reel de Bloom Store", url: "https://www.instagram.com/reel/Dcy8AifBgAV/" },
       { tipo: "img", src: "assets/proyectos/bloom-store/post-1.webp", label: "Post · ¡Nueva colección!", ar: "4/5" },
       { tipo: "img", src: "assets/proyectos/bloom-store/post-2.webp", label: "Post · Save the date", ar: "4/5" },
       { tipo: "img", src: "assets/proyectos/bloom-store/post-3.webp", label: "Post · Mis favoritos", ar: "4/5" },
@@ -136,6 +138,7 @@ window.PROYECTOS = [
     entregables: "Piezas para evento, sesión de fotos, reel",
     herramientas: "Illustrator, Lightroom, Canva, CapCut",
     categorias: ["direccion", "fotografia", "piezas", "audiovisual"],
+    enlace: { url: "https://www.instagram.com/reel/DRsTl1_EWlI/", texto: "Ver el reel en Instagram" },
     color: "ph--ciruela",
     portada: { src: "assets/proyectos/velvet-club/invitacion-1.webp", label: "Velvet Club · invitación al evento" },
     cabecera: { src: "assets/proyectos/velvet-club/invitacion-1.webp", label: "Velvet Club · invitación", pos: "50% 52%" },
@@ -155,6 +158,7 @@ window.PROYECTOS = [
     resultado: "Un evento con identidad propia, una sesión fotográfica que alimenta meses de contenido y un reel que resume el espíritu de la marca.",
     paleta: ["#C7425A", "#F3D3D8", "#7A1E2E", "#E9B8C0"],
     galeria: [
+      { tipo: "reel", src: "assets/proyectos/velvet-club/foto-1.webp", label: "Reel de Velvet Club", url: "https://www.instagram.com/reel/DRsTl1_EWlI/" },
       { tipo: "img", src: "assets/proyectos/velvet-club/invitacion-1.webp", label: "Invitación al evento de prelanzamiento", ar: "1012/1800" },
       { tipo: "img", src: "assets/proyectos/velvet-club/invitacion-2.webp", label: "Evento de prelanzamiento · detalles", ar: "1012/1800" },
       { tipo: "img", src: "assets/proyectos/velvet-club/foto-1.webp", label: "Fotografía · sesión en la montaña" },
@@ -169,7 +173,7 @@ window.PROYECTOS = [
     slug: "museos-pereira",
     titulo: "Museos de Pereira",
     cliente: "Pieza infográfica",
-    anio: "2024",
+    anio: "2025",
     rol: "Diseño de información, diseño editorial",
     entregables: "Flyer infográfico interactivo con QR",
     herramientas: "Illustrator, InDesign",
@@ -201,7 +205,7 @@ window.PROYECTOS = [
     slug: "media-kit",
     titulo: "Media kit",
     cliente: "Valeria Alvarado · creadora de contenido",
-    anio: "2025",
+    anio: "2026",
     rol: "Diseño editorial, dirección de arte, marca personal",
     entregables: "Media kit de una página para marcas y redes",
     herramientas: "Canva, Illustrator",
@@ -381,7 +385,7 @@ window.PROYECTOS = [
     slug: "marca-personal",
     titulo: "Marca personal",
     cliente: "Alejandra Correa",
-    anio: "2025",
+    anio: "2025 – 2026",
     rol: "Identidad, relato de marca, dirección de arte, web",
     entregables: "Relato y manual de marca, portafolio PDF y web",
     herramientas: "Illustrator, Figma, HTML/CSS",
@@ -422,11 +426,12 @@ window.CATEGORIAS = {
 /* Contacto: cambia aquí tus datos y se actualizan en toda la web */
 window.CONTACTO = {
   whatsapp: "573103982677",
-  whatsappVisible: "+57 310 398 2677",
+  // mensaje con el que se abre el chat de WhatsApp (el número no se muestra en la web)
+  whatsappMensaje: "Hola Ale, me gustaría trabajar contigo. Esta es mi idea: ",
   instagram: "_thxale",
   correo: "designsbyalejandrac@gmail.com",
   behance: "https://www.behance.net/alecdesign5",
   tiktok: "https://www.tiktok.com/@aleewithluv",
-  /* Link de ALMA, tu app de brief. Si queda vacío, los botones muestran un aviso. */
-  alma: ""
+  // ALMA, la app de brief (Android). Si algún día la subes a otra parte, cambia solo esta ruta.
+  alma: "descargas/alma.apk"
 };
