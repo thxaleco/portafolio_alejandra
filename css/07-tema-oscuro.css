@@ -21,6 +21,8 @@
   --salvia: #A3AF96;
   --salvia-claro: #343B2E;
   --salvia-700: #B6C0AB;       /* etiquetas en mayúscula */
+  --mora-texto: #D8B2C5;
+  --salvia-texto: #B6C0AB;
   --blanco: #F4EFE7;           /* papel de polaroids y notas: sigue siendo papel */
 
   --color-fondo: var(--crema);
@@ -53,11 +55,12 @@
 [data-tema="oscuro"] :is(.oscura, .footer, .menu-movil, .habilidades-ciruela, .camino-alma, .paso3--final, .claqueta-proy, .adorno-camara, .adorno-claqueta, .transicion, .toast,
   /* papel claro: polaroids, marcos y hojas. El papel sigue siendo papel y su texto, tinta oscura */
   .mesa__item .marco, .polaroid, .recorte, .tarjeta-proy .marco, .galeria .marco, .ficha-portada .marco, .antes-despues,
-  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .ds-color, .ds-pagina) {
+  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .ds-color, .ds-pagina, .sello, .papel-nota, .postal__sello) {
   --crema: #EDEAE0; --crema-claro: #F3F3F2; --crema-oscuro: #E2DDCF;
   --ciruela: #683651; --mora: #AE7F97; --mora-claro: #E0C3D1;
   --salvia: #849078; --salvia-claro: #C9CFBF; --salvia-700: #596350;
   --color-texto: #602F47; --color-borde: rgba(104, 54, 81, .2);
+  --mora-texto: #94637C; --salvia-texto: #6F7B63;
   --trazo-claro: #AE7F97; --trazo-oscuro: #683651;
 }
 /* …pero un poco más hundidas, para que no brillen sobre el fondo oscuro */
@@ -74,9 +77,25 @@
 
 /* fondos que estaban fijos en claro */
 [data-tema="oscuro"] .barra-manifiesto--salvia { background: #343B2E; }
-[data-tema="oscuro"] .carpeta--mora .carpeta__cuerpo { --fc: #47293A; }
 [data-tema="oscuro"] .barra-proy { background: rgba(40, 30, 35, .92); border-color: var(--color-borde); }
 /* el texto del papel claro hereda la tinta oscura */
 [data-tema="oscuro"] :is(.mesa__item .marco, .polaroid, .recorte, .tarjeta-proy .marco, .galeria .marco, .ficha-portada .marco, .antes-despues,
-  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .ds-color, .ds-pagina) { color: var(--color-texto); }
+  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .ds-color, .ds-pagina, .sello, .papel-nota, .postal__sello) { color: var(--color-texto); }
 [data-tema="oscuro"] .vista.activa { background: var(--mora-claro); }
+
+/* la nota del lema y los íconos de redes: papel claro y tinta ciruela */
+[data-tema="oscuro"] .collage .papel-nota { color: #683651; }
+[data-tema="oscuro"] .postal__sello { color: #683651; }
+/* pasos del proceso (página de proyecto): tarjetas que se distinguen del fondo */
+[data-tema="oscuro"] .paso { background: #382A31; border: 1px solid rgba(227, 198, 212, .16); }
+
+/* carpetas de "Mis expedientes": fondos que se separan del fondo de la página
+   e íconos en tonos claros, uno por carpeta */
+[data-tema="oscuro"] .carpeta__cuerpo { --fc: #3A2731; border: 1px solid rgba(227, 198, 212, .14); }
+[data-tema="oscuro"] .carpeta--salvia .carpeta__cuerpo { --fc: #303A2C; }
+[data-tema="oscuro"] .carpeta--crema .carpeta__cuerpo { --fc: #3B322A; }
+[data-tema="oscuro"] .carpeta--mora .carpeta__cuerpo { --fc: #4A2B3C; }
+[data-tema="oscuro"] .carpeta__icono { stroke: #E3C6D4; }
+[data-tema="oscuro"] .carpeta--salvia .carpeta__icono { stroke: #C9D3BC; }
+[data-tema="oscuro"] .carpeta--crema .carpeta__icono { stroke: #E6D3A8; }
+[data-tema="oscuro"] .carpeta--mora .carpeta__icono { stroke: #F0D7E3; }

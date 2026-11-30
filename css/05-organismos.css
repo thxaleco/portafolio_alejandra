@@ -107,9 +107,14 @@ html.traduciendo body { visibility: hidden; }
 .hero h1 { margin: 22px 0 26px; }
 .hero h1 .linea { display: block; }
 .hero__acciones { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-top: 34px; }
-.hero__datos { display: flex; gap: 34px; margin-top: var(--esp-7); padding-top: 22px; border-top: 1px solid rgba(104, 54, 81, .2); max-width: 470px; }
-.hero__datos b { display: block; font-family: var(--f-titulo); font-weight: 400; font-size: 2.2rem; color: var(--ciruela); line-height: 1; }
-.hero__datos span { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--salvia-700); font-weight: 600; }
+/* cifras del inicio: el número y su texto lado a lado, separados por una línea fina */
+.hero__datos { display: flex; align-items: center; margin-top: var(--esp-7); padding-top: 22px; border-top: 1px solid var(--color-borde); max-width: 560px; }
+.hero__datos > div { display: flex; align-items: center; gap: 12px; padding: 4px 24px; border-left: 1px solid var(--color-borde); }
+.hero__datos > div:first-child { padding-left: 0; border-left: 0; }
+.hero__datos b { font-family: var(--f-titulo); font-weight: 400; font-size: 2.9rem; color: var(--ciruela); line-height: .9; }
+.hero__datos > div:nth-child(2) b { color: var(--mora-texto); }
+.hero__datos > div:nth-child(3) b { color: var(--salvia-texto); }
+.hero__datos span { max-width: 9ch; font-size: .72rem; line-height: 1.25; letter-spacing: .08em; text-transform: uppercase; color: var(--salvia-700); font-weight: 600; }
 .collage { position: relative; aspect-ratio: 1 / 1.02; width: 100%; max-width: 580px; }
 .collage [data-arrastrable] { position: absolute; touch-action: none; user-select: none; -webkit-user-select: none; }
 .collage [data-arrastrable].arrastrando { z-index: 50 !important; filter: drop-shadow(0 24px 22px rgba(39, 50, 34, .35)); }
@@ -120,15 +125,15 @@ html.traduciendo body { visibility: hidden; }
   background: url("../assets/papel.webp") center/cover; padding: 26px 22px 22px; box-shadow: var(--sombra);
   font-family: var(--f-titulo); font-size: clamp(1rem, 1.6vw, 1.3rem); line-height: 1.2; color: var(--ciruela);
 }
-.collage .papel-nota small { display: block; font-family: var(--f-texto); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--salvia-700); margin-top: 10px; font-weight: 600; }
+.collage .papel-nota small { display: block; font-family: var(--f-texto); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--salvia-700); margin-top: 10px; font-weight: 600; }
 .collage .flor-c { width: 40%; right: -4%; top: 52%; z-index: 7; }
 .collage .flor-c img { filter: drop-shadow(3px 8px 10px rgba(39, 50, 34, .25)); }
-.collage .sello-c { width: 30%; right: 2%; top: 0; z-index: 4; --r: 8deg; transform: rotate(var(--r)); }
+.collage .sello-c { width: 30%; right: -7%; top: -1%; z-index: 4; --r: 8deg; transform: rotate(var(--r)); }
 .collage .estrella-c { width: 15%; z-index: 9; }
 .collage .estrella-c img { filter: drop-shadow(2px 6px 6px rgba(39, 50, 34, .3)); }
 .collage .etiqueta-c {
   left: 54%; top: 84%; z-index: 8; --r: 4deg; transform: rotate(var(--r));
-  background: var(--salvia); color: var(--crema-claro); padding: var(--esp-2) 14px; font-size: .62rem; font-weight: 700; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase;
+  background: var(--salvia); color: var(--crema-claro); padding: var(--esp-2) 14px; font-size: .68rem; font-weight: 700; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase;
   box-shadow: var(--sombra);
 }
 .pista-arrastrar { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); font-family: var(--f-titulo); font-style: italic; color: var(--salvia-700); white-space: nowrap; font-size: 1rem; display: flex; align-items: center; gap: var(--esp-2); }
@@ -160,7 +165,7 @@ html.traduciendo body { visibility: hidden; }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--pino); color: var(--crema); padding: 80px 0 30px; overflow-x: clip; }
-.footer h4 { font-family: var(--f-texto); font-size: .66rem; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase; color: var(--salvia-claro); font-weight: 600; margin-bottom: 18px; }
+.footer h4 { font-family: var(--f-texto); font-size: .72rem; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase; color: var(--salvia-claro); font-weight: 600; margin-bottom: 18px; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--esp-2); }
 .footer a { text-decoration: none; color: var(--crema); }
 .footer a.btn { color: var(--fg); }
@@ -272,6 +277,8 @@ html.traduciendo body { visibility: hidden; }
 
 /* ---------- Footer · ALMA y enlaces legales ---------- */
 .footer__app { background: rgba(237, 234, 224, .06); border: 1px solid rgba(201, 207, 191, .2); border-radius: var(--radio-xl); padding: var(--esp-5); }
+.footer__app h4 { display: flex; align-items: center; gap: 12px; }
+.footer__alma { width: 40px; height: 40px; flex: 0 0 auto; transform: rotate(-6deg); }
 .footer__app p { font-size: var(--fs-pequeno); color: var(--crema); opacity: .85; margin-bottom: var(--esp-4); }
 .footer__legal a { color: var(--salvia-claro); }
 .footer__legal a:hover { color: var(--mora-claro); }
@@ -287,3 +294,10 @@ html.traduciendo body { visibility: hidden; }
    el botón "Trabajemos" se esconde (Contacto sigue en el menú) */
 .nav__links a, .nav__cta { white-space: nowrap; }
 @media (max-width: 1100px) and (min-width: 601px) { .nav__cta { display: none; } }
+
+/* en celulares angostos, cada cifra apila su número sobre el texto */
+@media (max-width: 420px) {
+  .hero__datos > div { flex-direction: column; align-items: flex-start; gap: 4px; padding: 2px 14px; }
+  .hero__datos span { max-width: none; font-size: .66rem; }
+}
+@media (max-width: 600px) { .collage .sello-c { right: -2%; top: -3%; width: 26%; z-index: 6; } }

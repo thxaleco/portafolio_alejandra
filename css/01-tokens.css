@@ -39,6 +39,10 @@
   --salvia: var(--salvia-base);
   --salvia-claro: #C9CFBF;        /* salvia suave para fondos amplios (rayas, chips) */
   --mora: var(--rosa-base);
+  /* versiones un poco más hondas de mora y salvia para texto sobre fondos claros
+     (cumplen contraste en títulos y cifras) */
+  --mora-texto: #94637C;
+  --salvia-texto: #6F7B63;
   --mora-claro: var(--rosa-200);
   --pino: var(--verde-oscuro);
   --blanco: var(--papel);
@@ -69,7 +73,7 @@
   --fs-lead: clamp(1rem, 1.3vw, 1.15rem);       /* párrafo destacado */
   --fs-cuerpo: 1rem;                            /* 16 px */
   --fs-pequeno: .875rem;                        /* 14 px */
-  --fs-etiqueta: .7rem;                         /* etiquetas en mayúscula */
+  --fs-etiqueta: .74rem;                        /* etiquetas en mayúscula (mín. ~12 px) */
 
   --peso-regular: 400;
   --peso-medio: 500;

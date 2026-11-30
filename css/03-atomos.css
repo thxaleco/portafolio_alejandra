@@ -58,7 +58,7 @@
 }
 .ph::after {
   content: attr(data-label);
-  font-size: .62rem; font-weight: 600; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase;
+  font-size: .68rem; font-weight: 600; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase;
   padding: .6em 1em; border: 1px dashed rgba(255, 255, 255, .8); border-radius: var(--radio-pill); max-width: 80%;
   background: rgba(74, 37, 57, .18);
 }
@@ -108,3 +108,6 @@
 /* estrellas de la marca (vector): mismo lugar que las de papel, colores del tema */
 .estrella--marca { display: block; aspect-ratio: 1; filter: drop-shadow(2px 5px 5px rgba(39, 50, 34, .22)); }
 .estrella--marca svg { display: block; width: 100%; height: 100%; }
+
+/* sobre la mesa, en pantallas medianas y pequeñas, los adornos se van para no tapar la pista de texto */
+@media (max-width: 860px) { .mesa__deco { display: none; } }

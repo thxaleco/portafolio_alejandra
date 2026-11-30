@@ -24,7 +24,7 @@
   position: absolute; left: 12px; bottom: 12px; z-index: 3;
   display: inline-flex; align-items: center; gap: var(--esp-2);
   background: var(--blanco); color: var(--ciruela); border-radius: var(--radio-pill); padding: 5px 11px 5px 7px;
-  font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; box-shadow: var(--sombra);
+  font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; box-shadow: var(--sombra);
   transition: opacity .3s;
 }
 .lupa-pista svg { width: 16px; }
@@ -46,7 +46,7 @@
 }
 .carpeta__cuerpo::before {
   content: attr(data-pestana); position: absolute; left: 0; top: -26px; height: 27px; padding: 6px 18px 0 14px;
-  background: var(--fc); border-radius: 8px 14px 0 0; font-size: .58rem; font-weight: 700; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase; color: var(--ciruela);
+  background: var(--fc); border-radius: 8px 14px 0 0; font-size: .66rem; font-weight: 700; letter-spacing: var(--tracking-etiqueta); text-transform: uppercase; color: var(--ciruela);
 }
 .carpeta h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: 6px; }
 .carpeta p { font-size: .88rem; margin: 0; max-width: 34ch; }
@@ -85,10 +85,10 @@
 .tarjeta-proy:hover .marco .ph { transform: scale(1.03); }
 .tarjeta-proy__info { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-3); margin-top: 18px; }
 .tarjeta-proy h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
-.tarjeta-proy small { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--salvia-700); font-weight: 600; white-space: nowrap; }
+.tarjeta-proy small { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--salvia-700); font-weight: 600; white-space: nowrap; }
 .tarjeta-proy .num { font-family: var(--f-titulo); font-style: italic; color: var(--mora); }
 .etiquetas { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-top: 10px; }
-.etiqueta { font-size: .6rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; border-radius: var(--radio-pill); border: 1px solid rgba(104, 54, 81, .3); color: var(--ciruela); }
+.etiqueta { font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; border-radius: var(--radio-pill); border: 1px solid rgba(104, 54, 81, .3); color: var(--ciruela); }
 
 /* ---------- Pieza larga con desplazamiento (galería de proyecto) ---------- */
 .galeria-scroll { margin: 0; }

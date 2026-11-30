@@ -36,12 +36,15 @@
       const w = el.clientWidth; if (!w) return;
       const cols = w < 560 ? 2 : w < 900 ? 3 : 4;
       const colW = w / cols, alturas = Array(cols).fill(22);
+      // cada foto cabe en su columna, con aire para su inclinación: no se tapan entre sí
+      const ancho = Math.min(250, colW - 44);
+      items.forEach(it => { it.style.width = ancho + "px"; });
       items.forEach((it, i) => {
         const c = alturas.indexOf(Math.min(...alturas));
-        const iw = it.offsetWidth, dx = [0, 8, -6, 4].at(i % 4), dy = [0, 18, 8, 26].at((i + c) % 4);
+        const iw = it.offsetWidth, dx = [0, 4, -4, 2].at(i % 4), dy = [0, 18, 8, 26].at((i + c) % 4);
         it.style.left = Math.min(w - iw - 16, Math.max(6, c * colW + (colW - iw) / 2 + dx)) + "px";
         it.style.top = (alturas.at(c) + dy) + "px";
-        alturas[c] = alturas.at(c) + dy + it.offsetHeight + 30;
+        alturas[c] = alturas.at(c) + dy + it.offsetHeight + 40;
       });
       el.style.height = Math.max(...alturas) + reserva + "px";
       anchoPrevio = w;

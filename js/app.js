@@ -18,9 +18,9 @@
     ["cursor", AC.cursor],
     ["transiciones", AC.transiciones],
     ["revelar", AC.revelar],
+    ["movimiento", AC.movimiento],
     ["lupas", AC.lupas],
     ["arrastrables", AC.arrastrables],
-    ["movimiento", AC.movimiento],
     ["estrellas", AC.estrellas],
     ["alma", AC.alma]
   ];
