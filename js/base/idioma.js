@@ -23,7 +23,7 @@
   const REGLAS = window.EN_REGLAS || [];
   const FORMATO = new Set(["B", "STRONG", "EM", "I", "BR", "SMALL", "SUP", "SUB", "U"]);
   const NO = new Set(["SCRIPT", "STYLE", "SVG", "NOSCRIPT", "TEXTAREA", "CODE"]);
-  const ATRIBUTOS = ["alt", "aria-label", "title", "placeholder", "data-cursor-txt"];
+  const ATRIBUTOS = ["alt", "aria-label", "title", "placeholder", "data-cursor-txt", "data-pestana"];
 
   const limpiar = t => t.replace(/\s+/g, " ").trim();
 

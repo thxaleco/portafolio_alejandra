@@ -7,6 +7,9 @@
    y escribe AC.textosSinTraducir()
    ========================================================= */
 window.EN = {
+ "Por ahora ALMA está disponible para Android.": "For now, ALMA is available for Android.",
+ "Descargando ALMA. Si tu celular lo pide, permite instalar apps de esta fuente.": "Downloading ALMA. If your phone asks, allow installing apps from this source.",
+ "Logo de ALMA": "ALMA logo",
  "Todos": "All",
  "<em>Materializo.</em>": "<em>Materialize.</em>",
  "Mis <em>expedientes</em>": "My <em>case files</em>",
@@ -548,7 +551,31 @@ window.EN = {
  "Muy pronto podrás descargar ALMA, mi app de brief.": "You'll be able to download ALMA, my brief app, very soon.",
  "Cambiar a tema claro": "Switch to light theme",
  "Tema claro": "Light theme",
- "Proyectos · Alejandra Correa": "Projects · Alejandra Correa"
+ "Proyectos · Alejandra Correa": "Projects · Alejandra Correa",
+ "El set de Noche de sábado": "The Noche de sábado set",
+ "Dirigiendo la sesión de Velvet": "Directing the Velvet session",
+ "Acuarelas para Albalucía": "Watercolors for Albalucía",
+ "El logo de NosFui en Illustrator": "The NosFui logo in Illustrator",
+ "Rodaje de Brújula cafetera": "Shooting Brújula cafetera",
+ "El set de Velvet": "The Velvet set",
+ "El folleto de Museos en Illustrator": "The Museos brochure in Illustrator",
+ "En el set de NosFui": "On the NosFui set",
+ "años de freelance": "years freelancing",
+ "enfoques": "approaches",
+ "tipos de proyectos": "types of projects",
+ "Hola Ale, me gustaría trabajar contigo. Esta es mi idea:": "Hi Ale, I'd like to work with you. Here's my idea:",
+ "Copiado:": "Copied:",
+ "escríbeme aquí": "write to me here",
+ "Diseño gráfico": "Graphic design",
+ "Concepto": "Concept",
+ "Marcas": "Brands",
+ "Gráfico": "Graphic",
+ "Imagen": "Image",
+ "Ver el reel en Instagram": "Watch the reel on Instagram",
+ "Reel de Bloom Store": "Bloom Store reel",
+ "Reel de Velvet Club": "Velvet Club reel",
+ "Ver en Instagram ↗": "Watch on Instagram ↗",
+ "2025 – 2026": "2025 – 2026"
 };
 
 /* textos que cambian: conteos, "Abrir …", colores, etiquetas con número */
