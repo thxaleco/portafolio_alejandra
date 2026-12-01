@@ -844,3 +844,22 @@ html { scroll-padding-top: 190px; }
 
 /* Inicio: las fotos sueltas sin el fondo de la mesa (solo fotos y adornos) */
 .mesa.mesa--inicio { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+
+/* Inicio: en vez de subir todo el bloque, cada foto cae por separado sobre la página,
+   una tras otra, y al final aparecen la flor y las estrellas */
+.mesa.mesa--inicio[data-anim] { opacity: 1; transform: none; transition: none; }
+.mesa--inicio:not(.visible) .mesa__item, .mesa--inicio:not(.visible) .mesa__deco { opacity: 0; }
+.mesa--inicio.visible .mesa__item { animation: soltar-foto .85s var(--rebote) backwards; }
+.mesa--inicio.visible .mesa__item:nth-of-type(2) { animation-delay: .12s; }
+.mesa--inicio.visible .mesa__item:nth-of-type(3) { animation-delay: .24s; }
+.mesa--inicio.visible .mesa__item:nth-of-type(4) { animation-delay: .36s; }
+.mesa--inicio.visible .mesa__deco { animation: aparecer-adorno .6s var(--ease) .6s backwards; }
+@keyframes soltar-foto {
+  from { opacity: 0; transform: translateY(-36px) rotate(-6deg) scale(1.06); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aparecer-adorno { from { opacity: 0; transform: scale(.6) rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mesa--inicio .mesa__item, .mesa--inicio .mesa__deco { animation: none !important; opacity: 1 !important; }
+}
