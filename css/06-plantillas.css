@@ -863,3 +863,17 @@ html { scroll-padding-top: 190px; }
 @media (prefers-reduced-motion: reduce) {
   .mesa--inicio .mesa__item, .mesa--inicio .mesa__deco { animation: none !important; opacity: 1 !important; }
 }
+
+/* Fotos sueltas (inicio y mesa de Proyectos): al pasar el mouse la foto se endereza,
+   se levanta un poco y la imagen se acerca dentro del marco */
+.mesa__item .marco { transition: transform .45s var(--rebote), box-shadow .35s; }
+.mesa__item .marco .ph { overflow: hidden; }
+.mesa__item .marco img { transition: transform .8s var(--ease); }
+.mesa__item:hover .marco { transform: rotate(0deg) translateY(-10px) scale(1.03); box-shadow: 0 28px 44px -20px rgba(39, 50, 34, .5); }
+.mesa__item:hover .marco img { transform: scale(1.07); }
+.mesa__item:hover .abrir { transform: scale(1.12) rotate(-12deg); }
+.mesa__item.arrastrando .marco img { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mesa__item:hover .marco { transform: rotate(var(--r)); }
+  .mesa__item:hover .marco img { transform: none; }
+}
