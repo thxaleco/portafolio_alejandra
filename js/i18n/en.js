@@ -576,7 +576,14 @@ window.EN = {
  "Reel de Velvet Club": "Velvet Club reel",
  "Ver en Instagram ↗": "Watch on Instagram ↗",
  "2025 – 2026": "2025 – 2026",
- "Lo que he <em>materializado</em>": "What I've <em>materialized</em>"
+ "Lo que he <em>materializado</em>": "What I've <em>materialized</em>",
+ "<b>Por ALMA, mi app de brief:</b> los datos que escribas en el brief sobre ti y tu proyecto. Cuando lo envías, me llega a mi correo.": "<b>Through ALMA, my brief app:</b> the information you write in the brief about yourself and your project. When you send it, it arrives in my email.",
+ "Los canales de contacto (WhatsApp, Gmail, Instagram, TikTok, Behance), ALMA (que envía tu brief a mi correo a través de servicios de Google), los videos de YouTube y el alojamiento de esta web (Netlify) son servicios de otras empresas que pueden guardar información en servidores fuera de Colombia, bajo sus propias políticas de privacidad. Te recomiendo revisarlas. Los videos solo se cargan desde YouTube cuando tocas el botón de reproducir.": "The contact channels (WhatsApp, Gmail, Instagram, TikTok, Behance), ALMA (which sends your brief to my email through Google services), the YouTube videos and this website's hosting (Netlify) are services from other companies that may store information on servers outside Colombia, under their own privacy policies. I recommend reviewing them. Videos only load from YouTube when you tap the play button.",
+ "Vigente desde el 22 de noviembre de 2026 · actualizada el 4 de diciembre de 2026.": "In effect since November 22, 2026 · updated on December 4, 2026.",
+ "Vigentes desde el 22 de noviembre de 2026 · actualizados el 4 de diciembre de 2026.": "In effect since November 22, 2026 · updated on December 4, 2026.",
+ "Vigente desde el 22 de noviembre de 2026 · actualizado el 4 de diciembre de 2026.": "In effect since November 22, 2026 · updated on December 4, 2026.",
+ "ALMA es mi app de brief y por ahora está disponible solo para Android. Se descarga desde esta web como archivo APK (no está en Google Play), así que tu celular puede pedirte que permitas instalar apps de esta fuente. Puedes desinstalarla cuando quieras.": "ALMA is my brief app and for now it's only available for Android. It's downloaded from this website as an APK file (it isn't on Google Play), so your phone may ask you to allow installing apps from this source. You can uninstall it whenever you want.",
+ "Lo que escribas en ella me llega a mi correo y se trata según la": "Whatever you write in it arrives in my email and is handled according to the"
 };
 
 /* textos que cambian: conteos, "Abrir …", colores, etiquetas con número */
