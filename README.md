@@ -5,7 +5,6 @@ Portafolio profesional de **Alejandra Correa**, diseñadora crossmedia y directo
 
 - **Sitio publicado:** _pendiente: pegar aquí la URL de Netlify_
 - **Design System en Figma:** _pendiente: pegar aquí el enlace al archivo «WEB Y APP ALE»_
-- **Guía viva del sistema:** `design-system.html` (enlazada en el footer del sitio)
 
 Proyecto del Momento Evaluativo 2 de *Aplicaciones móviles y web* (Diseño Crossmedia, UCC). Ruta B: desarrollo a medida.
 
@@ -33,7 +32,6 @@ Proyecto del Momento Evaluativo 2 de *Aplicaciones móviles y web* (Diseño Cros
 ├── proyecto.html           Ficha de proyecto (plantilla: proyecto.html#slug)
 ├── sobre-mi.html           Sobre mí
 ├── contacto.html           Contacto (ALMA + canales directos)
-├── design-system.html      Guía viva del Design System
 ├── 404.html                Página no encontrada
 ├── politica-de-datos.html  Política de tratamiento de datos (Ley 1581 de 2012)
 ├── terminos.html           Términos y condiciones

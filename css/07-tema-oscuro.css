@@ -55,7 +55,7 @@
 [data-tema="oscuro"] :is(.oscura, .footer, .menu-movil, .habilidades-ciruela, .camino-alma, .paso3--final, .claqueta-proy, .adorno-camara, .adorno-claqueta, .transicion, .toast,
   /* papel claro: polaroids, marcos y hojas. El papel sigue siendo papel y su texto, tinta oscura */
   .mesa__item .marco, .polaroid, .recorte, .tarjeta-proy .marco, .galeria .marco, .ficha-portada .marco, .antes-despues,
-  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .ds-color, .ds-pagina, .sello, .papel-nota, .postal__sello) {
+  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .sello, .papel-nota, .postal__sello) {
   --crema: #EDEAE0; --crema-claro: #F3F3F2; --crema-oscuro: #E2DDCF;
   --ciruela: #683651; --mora: #AE7F97; --mora-claro: #E0C3D1;
   --salvia: #849078; --salvia-claro: #C9CFBF; --salvia-700: #596350;
@@ -80,7 +80,7 @@
 [data-tema="oscuro"] .barra-proy { background: rgba(40, 30, 35, .92); border-color: var(--color-borde); }
 /* el texto del papel claro hereda la tinta oscura */
 [data-tema="oscuro"] :is(.mesa__item .marco, .polaroid, .recorte, .tarjeta-proy .marco, .galeria .marco, .ficha-portada .marco, .antes-despues,
-  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .ds-color, .ds-pagina, .sello, .papel-nota, .postal__sello) { color: var(--color-texto); }
+  .paso3:not(.paso3--final), .pagina-proy__hoja, .tablero-proy__pieza, .tablero-proy__ref, .sello-proy__papel, .ventana-proy__marco, .sello, .papel-nota, .postal__sello) { color: var(--color-texto); }
 [data-tema="oscuro"] .vista.activa { background: var(--mora-claro); }
 
 /* la nota del lema y los íconos de redes: papel claro y tinta ciruela */

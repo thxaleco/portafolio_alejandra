@@ -2,7 +2,7 @@
 
 El sistema vive en dos lugares que se corresponden uno a uno:
 - **Figma** (archivo *WEB Y APP ALE*): variables de color, estilos de texto `Web/…` y componentes en la página *Componentes* (sección «Componentes web · portafolio»).
-- **Código**: `css/01-tokens.css` (tokens) y los niveles `css/02-base.css` … `css/06-plantillas.css`, más `js/` organizado igual. La página `design-system.html` muestra todo en vivo.
+- **Código**: `css/01-tokens.css` (tokens) y los niveles `css/02-base.css` … `css/06-plantillas.css`, más `js/` organizado igual.
 
 ## Tokens
 
@@ -60,7 +60,7 @@ El sistema vive en dos lugares que se corresponden uno a uno:
 Estructura común: **header → cabecera de página → secciones (`.seccion` + `.contenedor` + grilla de Bootstrap) → footer**. La ficha de proyecto es una plantilla que se llena desde `js/datos.js`.
 
 ### Páginas
-`index.html`, `proyectos.html`, `proyecto.html#slug`, `sobre-mi.html`, `contacto.html` (más `404.html` y `design-system.html`).
+`index.html`, `proyectos.html`, `proyecto.html#slug`, `sobre-mi.html`, `contacto.html` (más `404.html`).
 
 ## Reglas de uso
 - Un solo título Display por página; la itálica DM Serif solo para la palabra destacada, en salvia.

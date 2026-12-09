@@ -26,7 +26,7 @@
     el.insertAdjacentHTML("beforeend", lista.map((p, i) => `
       <div class="mesa__item" data-arrastrable data-cursor="ver" data-cursor-txt="Abrir" data-cats="${p.categorias.join(" ")}" style="left:0;top:0;--r:${rot[i % rot.length] * 1.8}deg;z-index:${10 + i}">
         <a class="abrir" href="proyecto.html#${p.slug}" aria-label="Abrir ${p.titulo}" data-cursor="ver" data-cursor-txt="Abrir">${I.flechaDiag}</a>
-        <div class="marco"><span class="cinta ${cintas[i % 2]}"></span>${medio(Object.assign({}, p.portada, { natural: true }), p.color)}<h3>${p.titulo}</h3><small>${p.cliente}</small></div>
+        <div class="marco"><span class="cinta ${cintas[i % 2]}"></span>${p.tira ? `<div class="tira-mesa">${p.tira.map(t => medio(Object.assign({ fijo: "27/14" }, t), p.color)).join("")}</div>` : medio(Object.assign({}, p.portada, { natural: true }), p.color)}<h3>${p.titulo}</h3><small>${p.cliente}</small></div>
       </div>`).join(""));
     const items = [...el.querySelectorAll(".mesa__item")];
     const reserva = opciones.reserva || 40;

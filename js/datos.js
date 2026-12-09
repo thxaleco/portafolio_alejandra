@@ -32,7 +32,7 @@ window.PROYECTOS = [
       ["Sistema", "Retículas para feed, catálogo y stories."],
       ["Materializar", "Fotos de producto, piezas y edición de reel."]
     ],
-    antes: { src: "", label: "Boceto / moodboard" },
+    antes: { src: "assets/proyectos/bloom-store/logo-proceso.webp", label: "Proceso del logo en Illustrator" },
     despues: { src: "assets/proyectos/bloom-store/catalogo-4.webp", label: "Pieza final", ar: "16/9" },
     resultado: "Un ecosistema visual que crece con la marca: piezas para redes con identidad propia, un catálogo que funciona en PDF y en web, y un reel tipo vlog que muestra la marca desde adentro.",
     paleta: ["#B9A6E0", "#E9E3F7", "#6B5A9E", "#F6F2FB"],
@@ -59,6 +59,12 @@ window.PROYECTOS = [
     enlace: { url: "https://youtu.be/2KBNRGW3v3w", texto: "Ver el videoclip en YouTube" },
     color: "ph--ciruela",
     portada: { src: "assets/proyectos/danny-road/frame-1.webp", label: "Danny Road · fotograma del videoclip" },
+    // en la mesa del inicio y de proyectos se muestra como tira de fotogramas
+    tira: [
+      { src: "assets/proyectos/danny-road/frame-1.webp", label: "Noche de sábado · fotograma 1" },
+      { src: "assets/proyectos/danny-road/frame-3.webp", label: "Noche de sábado · fotograma 2" },
+      { src: "assets/proyectos/danny-road/frame-4.webp", label: "Noche de sábado · fotograma 3" }
+    ],
     resumen: "Cómo se arma el concepto de un videoclip: referentes de casino y rock convertidos en vestuario, ambientación y una atmósfera que acompaña la canción.",
     concepto: {
       titulo: "Casino, rock y una atmósfera propia",
@@ -70,7 +76,7 @@ window.PROYECTOS = [
       ["Vestuario", "Siluetas, color y accesorios por personaje."],
       ["Set", "Ambientación y objetos en cuadro."]
     ],
-    antes: { src: "assets/proyectos/danny-road/moodboard.webp", label: "Moodboard" },
+    antes: { src: "assets/proyectos/danny-road/detras-de-camara-banda.webp", label: "Detrás de cámaras" },
     despues: { src: "assets/proyectos/danny-road/frame-3.webp", label: "Escena final" },
     resultado: "Un videoclip con una identidad visual coherente de principio a fin, en el que el arte cuenta tanto como la música.",
     paleta: ["#1E1A1C", "#B0263A", "#D4A64A", "#EFE6D6"],
@@ -110,7 +116,7 @@ window.PROYECTOS = [
       ["Conceptualizar", "Lo cotidiano como identidad."],
       ["Materializar", "Piezas que devuelven la mirada al barrio."]
     ],
-    antes: { src: "assets/proyectos/tradicion-en-canasta/foto-frutas.webp", label: "Registro de campo" },
+    antes: { src: "assets/proyectos/tradicion-en-canasta/tienda-frutas.webp", label: "Registro de campo" },
     despues: { src: "assets/proyectos/tradicion-en-canasta/postal-horizontal-frente.webp", label: "Postal" },
     resultado: "Un proyecto que hace visibles prácticas que suelen pasar desapercibidas y las presenta con el detalle que merecen.",
     paleta: ["#C8553D", "#F2D0A4", "#588157", "#F7EFE2"],
@@ -154,7 +160,7 @@ window.PROYECTOS = [
       ["Reel", "Narrativa audiovisual de la marca."]
     ],
     antes: { src: "assets/proyectos/velvet-club/proceso-1.webp", label: "Detrás de cámaras" },
-    despues: { src: "assets/proyectos/velvet-club/foto-3.webp", label: "Fotografía final" },
+    despues: { src: "assets/proyectos/velvet-club/foto-final.webp", label: "Fotografía final" },
     resultado: "Un evento con identidad propia, una sesión fotográfica que alimenta meses de contenido y un reel que resume el espíritu de la marca.",
     paleta: ["#C7425A", "#F3D3D8", "#7A1E2E", "#E9B8C0"],
     galeria: [
@@ -223,7 +229,7 @@ window.PROYECTOS = [
       ["Estructura", "Sobre mí, forma de conectar, trabajo, marcas, planes y contacto."],
       ["Materializar", "Fotos recortadas, reels en marcos y tabla de planes."]
     ],
-    antes: { src: "", label: "Wireframe" },
+    antes: { src: "assets/proyectos/media-kit/moodboard.webp", label: "Moodboard" },
     despues: { src: "assets/proyectos/media-kit/portada.webp", label: "Media kit final" },
     resultado: "Un media kit que se lee de arriba abajo como una conversación: presenta a Valeria, muestra su contenido real y sus marcas aliadas, y cierra con planes claros y botones para contactarla.",
     paleta: ["#E3B6C3", "#CB8A9B", "#A3536F", "#F0EAE5"],
@@ -303,7 +309,7 @@ window.PROYECTOS = [
     anio: "2025",
     herramientas: "Illustrator, Lightroom, Visual Studio Code",
     concepto: { titulo: "Cartas que nunca se envían", texto: "Un proyecto para rendir homenaje a artistas de Pereira con una marca personal que lleve su esencia. Nuestra narrativa tiene otro personaje, Mariana, que se identifica con las obras de Albalucía y con su forma de escribir; al leerlas, le escribe cartas que nunca envía para expresar lo que siente y piensa. Desarrollé toda la parte gráfica y gráfica conceptual a partir de elementos análogos, y pinté en acuarela las ilustraciones de las flores." },
-    antes: { src: "assets/proyectos/alba-lucia/acuarelas.webp", label: "Acuarelas pintadas a mano" },
+    antes: { src: "assets/proyectos/alba-lucia/acuarelas-flores.webp", label: "Acuarelas pintadas a mano" },
     despues: { src: "assets/proyectos/alba-lucia/ilustraciones.webp", label: "Ilustraciones digitalizadas" },
     categorias: ["direccion", "identidad", "fotografia", "web"],
     color: "ph--salvia",
@@ -353,6 +359,7 @@ window.PROYECTOS = [
   {
     slug: "vtr-nosfui",
     titulo: "Brújula cafetera y Raíces al fogón",
+    tituloLineas: ["Brújula cafetera", "y Raíces al fogón"],
     cliente: "VTR · NosFui Pues Mijo",
     rol: "Concepto, producción y edición de fotografía",
     entregables: "Dos VTR",
@@ -406,6 +413,10 @@ window.PROYECTOS = [
     resultado: "Un sistema visual que me representa en todos los formatos, incluida la web que estás viendo.",
     paleta: ["#EDEAE0", "#683651", "#849078", "#AE7F97", "#273222"],
     galeria: [
+      { tipo: "img", src: "assets/proyectos/marca-personal/relato-portada.webp", label: "Marca personal · portada", completo: true, ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/marca-personal/paleta.webp", label: "Paleta de colores", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/marca-personal/estilo-visual.webp", label: "Estilo visual", ar: "16/9" },
+      { tipo: "img", src: "assets/proyectos/marca-personal/estilo-redes.webp", label: "Estilo en redes", ar: "16/9" },
       { tipo: "img", src: "assets/proyectos/marca-personal/web-inicio.webp", label: "Web · inicio", completo: true },
       { tipo: "img", src: "assets/proyectos/marca-personal/web-sobre-mi.webp", label: "Web · sobre mí", ancho: true },
       { tipo: "img", src: "assets/proyectos/marca-personal/web-contacto.webp", label: "Web · contacto" }
@@ -428,7 +439,7 @@ window.CONTACTO = {
   whatsapp: "573103982677",
   // mensaje con el que se abre el chat de WhatsApp (el número no se muestra en la web)
   whatsappMensaje: "Hola Ale, me gustaría trabajar contigo. Esta es mi idea: ",
-  instagram: "_thxale",
+  instagram: "alewithluv",
   correo: "designsbyalejandrac@gmail.com",
   behance: "https://www.behance.net/alecdesign5",
   tiktok: "https://www.tiktok.com/@aleewithluv",

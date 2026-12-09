@@ -80,7 +80,7 @@
           </div>
         </div>
         <div class="footer__firma" aria-hidden="true">Alejandra Correa</div>
-        <div class="footer__base"><span>© ${new Date().getFullYear()} Alejandra Correa · Pereira, Colombia</span><span class="footer__legal"><a href="politica-de-datos.html">Política de tratamiento de datos</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="design-system.html">Design System</a></span></div>
+        <div class="footer__base"><span>© ${new Date().getFullYear()} Alejandra Correa · Pereira, Colombia</span><span class="footer__legal"><a href="politica-de-datos.html">Política de tratamiento de datos</a> · <a href="terminos.html">Términos y condiciones</a></span></div>
       </div>`;
     document.body.append(footer);
 

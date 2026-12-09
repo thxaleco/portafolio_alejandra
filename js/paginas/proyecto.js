@@ -19,7 +19,7 @@
     if (p.antes && p.despues) b.push(["Antes / después", `<div data-anim="subir">
               <div class="antes-despues">
                 <div class="antes-despues__marco">
-                  ${medio(Object.assign({}, p.despues, { fijo: "16/9", contener: true }), p.color)}
+                  ${medio(Object.assign({}, p.despues, { fijo: "16/9" }), p.color)}
                   <div class="capa-antes">${boceto(p.antes)}</div>
                   <span class="rotulo rotulo--a">Antes</span><span class="rotulo rotulo--d">Después</span>
                   <div class="divisor"></div>
@@ -50,7 +50,7 @@
             <a class="enlace" href="proyectos.html">← Todos los proyectos</a>
             <div class="row gy-4 gx-lg-5 align-items-end ficha-hero__top" style="margin-top:34px">
               <div class="col-12 col-lg-7">
-                <h1 class="titulo-anim">${p.titulo}</h1>
+                <h1 class="titulo-anim${p.tituloLineas ? " titulo-lineas" : ""}">${p.tituloLineas ? p.tituloLineas.map(l => `<span class="linea-titulo">${l}</span>`).join("") : p.titulo}</h1>
                 <p class="cliente" data-anim="subir">${p.cliente}</p>
                 <p class="lead" data-anim="subir" style="--d:.15s;margin-top:20px">${p.resumen}</p>
               </div>
@@ -85,7 +85,7 @@
         </div>
         <a class="siguiente" href="proyecto.html#${sig.slug}" data-cursor="ver" data-cursor-txt="Siguiente">
           <small>Siguiente proyecto</small>
-          <h2>${sig.titulo}</h2>
+          <h2>${sig.tituloLineas ? sig.tituloLineas.map(l => `<span class="linea-titulo">${l}</span>`).join("") : sig.titulo}</h2>
           <div class="vista-previa">${medio(Object.assign({ ar: "4/5" }, sig.portada, { natural: true }), sig.color)}</div>
         </a>`;
 
@@ -94,6 +94,17 @@
         const r = $("input", ad);
         const set = () => ad.style.setProperty("--pos", r.value + "%");
         r.addEventListener("input", set); set();
+        // sin espacios sobrantes: el marco toma la proporción de la pieza final (se ve completa)
+        // y la foto del antes la llena, recortada al centro
+        const ph = $(".antes-despues__marco > .ph", ad), fin = $("img", ph);
+        const ajustar = () => {
+          if (!fin || !fin.naturalWidth) return;
+          const prop = Math.min(1.78, Math.max(0.8, fin.naturalWidth / fin.naturalHeight));
+          ph.style.setProperty("--ar", prop.toFixed(3));
+          ad.style.setProperty("--prop", prop.toFixed(3));
+        };
+        if (fin && !fin.complete) fin.addEventListener("load", ajustar, { once: true });
+        ajustar();
       });
       // copiar colores
       $$(".paleta-proy button").forEach(b => b.addEventListener("click", async () => {
